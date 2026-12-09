@@ -67,9 +67,10 @@ export function registerServiceWorker() {
 
   let refreshing = false;
 
-  // Reload page when new service worker takes control
+  // Reload page when new service worker takes control, but never in the middle of a running timer:
+  // the reloaded page isn't allowed to make sound until the next tap
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (refreshing || state.isRunning) return;
     refreshing = true;
     console.log('New service worker activated, reloading...');
     window.location.reload();

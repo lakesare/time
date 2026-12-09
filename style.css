@@ -213,6 +213,28 @@ body.timer-completed h1 {
   display: none;
 }
 
+.sound-blocked-button {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1500;
+  white-space: nowrap;
+  background: #261c0d;
+  color: #f5f1e8;
+  border: 2px solid #000;
+}
+
+.sound-blocked-button[hidden] {
+  display: none;
+}
+
+.sound-blocked-button:hover {
+  background: #261c0d;
+  transform: translateX(-50%);
+  box-shadow: none;
+}
+
 .menu-button.visible {
   display: block;
 }

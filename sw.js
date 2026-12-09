@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-v10';
+const CACHE_NAME = 'pomodoro-v11';
 const urlsToCache = [
   '/time/',
   '/time/index.html',
@@ -10,12 +10,14 @@ const urlsToCache = [
   '/time/js/pwa.js',
   '/time/js/timer.js',
   '/time/js/ui.js',
-  '/time/shimmer.mp3',
+  '/time/js/sound.js',
+  '/time/js/chimeData.js',
   '/time/manifest.json',
   '/time/icon-192.png',
   '/time/icon-512.png',
-  'https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap'
 ];
+// Nice to have offline, but not worth failing the whole install over
+const FONT_URL = 'https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap';
 
 // Install event - cache all resources
 self.addEventListener('install', event => {
@@ -23,6 +25,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('Opened cache');
+        cache.add(FONT_URL).catch(() => {});
         return cache.addAll(urlsToCache);
       })
       .then(() => self.skipWaiting()) // Immediately activate new service worker
@@ -32,36 +35,6 @@ self.addEventListener('install', event => {
 // Fetch event - network-first for HTML, cache-first for assets
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-
-  // Handle range requests (browsers use these for audio streaming)
-  if (event.request.headers.has('range')) {
-    event.respondWith(
-      caches.match(event.request, { ignoreVary: true }).then(cachedResponse => {
-        if (!cachedResponse) {
-          return fetch(event.request);
-        }
-        const rangeHeader = event.request.headers.get('range');
-        const matches = rangeHeader.match(/bytes=(\d+)-(\d*)/);
-        if (!matches) return cachedResponse;
-        return cachedResponse.arrayBuffer().then(buffer => {
-          const start = parseInt(matches[1]);
-          const end = matches[2] !== '' ? parseInt(matches[2]) : buffer.byteLength - 1;
-          const sliced = buffer.slice(start, end + 1);
-          return new Response(sliced, {
-            status: 206,
-            statusText: 'Partial Content',
-            headers: {
-              'Content-Type': cachedResponse.headers.get('Content-Type') || 'audio/mpeg',
-              'Content-Range': `bytes ${start}-${end}/${buffer.byteLength}`,
-              'Content-Length': String(sliced.byteLength),
-              'Accept-Ranges': 'bytes',
-            }
-          });
-        });
-      })
-    );
-    return;
-  }
 
   // Network-first for HTML, CSS and JS (so users get updates immediately when online)
   if (event.request.mode === 'navigate' ||

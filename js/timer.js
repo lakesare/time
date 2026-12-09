@@ -1,22 +1,17 @@
 // Timer blocks, ticking, start/stop/reset and restoring saved progress
 import { state } from './state.js';
 import {
-  timerBlocks, setupPanel, timerSection, startStopBtn, menuBtn,
-  currentTime, shimmerSound,
+  timerBlocks, setupPanel, timerSection, startStopBtn, menuBtn, currentTime,
   sessionsInput, startWithRestCheckbox, showWorkNumbersCheckbox,
 } from './dom.js';
 import { clearTimerProgress, loadTimerProgress } from './storage.js';
 import { requestWakeLock, releaseWakeLock } from './pwa.js';
+import { playChime, scheduleChimes, cancelChimes, chimesDue, updateSoundBlockedWarning } from './sound.js';
 
 export function formatTime(seconds) {
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-}
-
-function playChime() {
-  shimmerSound.currentTime = 0;
-  shimmerSound.play().catch(e => console.log('Sound play failed:', e));
 }
 
 // ----- Building blocks -----
@@ -185,12 +180,39 @@ export function showSetupScreen() {
 
 // ----- Running -----
 
+// Moves `seconds` forward from block `index`, crossing into later blocks as they run out.
+// Mutates `timeRemaining` and returns the new block index.
+function advance(timeRemaining, index, seconds) {
+  while (index < timeRemaining.length && timeRemaining[index] <= seconds) {
+    seconds -= timeRemaining[index];
+    timeRemaining[index] = 0;
+    index++;
+  }
+  if (index < timeRemaining.length) {
+    timeRemaining[index] -= seconds;
+  }
+  return index;
+}
+
+// Schedules the chime at the end of every remaining block
+function scheduleUpcomingChimes() {
+  const chimes = [];
+  let at = state.runStartedAt;
+  for (let i = state.runStartIndex; i < state.blocks.length; i++) {
+    at += state.runStartRemaining[i] * 1000;
+    if (i >= state.currentBlockIndex) chimes.push({ id: i, at });
+  }
+  scheduleChimes(chimes);
+}
+
 function completeTimer() {
   state.isRunning = false;
   if (state.interval) {
     clearInterval(state.interval);
     state.interval = null;
   }
+  cancelChimes();
+  updateSoundBlockedWarning();
   startStopBtn.textContent = 'COMPLETED';
   startStopBtn.disabled = true;
   menuBtn.classList.add('visible');
@@ -201,34 +223,34 @@ function completeTimer() {
   clearTimerProgress();
 }
 
+// Recomputes where the timer is from the wall clock rather than counting ticks,
+// because browsers delay and skip ticks in hidden tabs
 function tick() {
   const { blocks } = state;
-  if (state.currentBlockIndex >= blocks.length) {
+  const elapsed = Math.floor((Date.now() - state.runStartedAt) / 1000);
+  const timeRemaining = [...state.runStartRemaining];
+  const index = advance(timeRemaining, state.runStartIndex, elapsed);
+
+  const finished = [];
+  for (let i = state.currentBlockIndex; i < index; i++) {
+    blocks[i].classList.remove('active');
+    markBlockCompleted(blocks[i]);
+    finished.push(i);
+  }
+  state.timeRemaining = timeRemaining;
+  state.currentBlockIndex = index;
+  if (finished.length > 0) chimesDue(finished);
+
+  if (index >= blocks.length) {
     completeTimer();
     return;
   }
-
-  const currentBlock = blocks[state.currentBlockIndex];
-
-  if (state.timeRemaining[state.currentBlockIndex] > 0) {
-    state.timeRemaining[state.currentBlockIndex]--;
-    updateBlockDisplay(state.currentBlockIndex);
-    return;
-  }
-
-  // Current block finished
-  currentBlock.classList.remove('active');
-  currentBlock.classList.add('completed');
-  state.currentBlockIndex++;
-  playChime();
-
-  if (state.currentBlockIndex < blocks.length) {
-    blocks[state.currentBlockIndex].classList.add('active');
-    currentTime.textContent = formatTime(state.timeRemaining[state.currentBlockIndex]);
+  if (finished.length > 0) {
+    blocks[index].classList.add('active');
     updateRestMode();
-  } else {
-    completeTimer();
   }
+  updateBlockDisplay(index);
+  scheduleUpcomingChimes();
 }
 
 export function startTimer(silent = false) {
@@ -236,6 +258,9 @@ export function startTimer(silent = false) {
 
   state.isRunning = true;
   state.timerStarted = true;
+  state.runStartedAt = Date.now();
+  state.runStartIndex = state.currentBlockIndex;
+  state.runStartRemaining = [...state.timeRemaining];
   startStopBtn.textContent = 'PAUSE';
   menuBtn.classList.remove('visible');
   document.body.classList.remove('timer-completed');
@@ -245,11 +270,18 @@ export function startTimer(silent = false) {
 
   // Play sound when starting or resuming (unless silent, e.g. on restore)
   if (!silent) playChime();
+  scheduleUpcomingChimes();
+  updateSoundBlockedWarning();
 
-  state.interval = setInterval(tick, 1000);
+  state.interval = setInterval(tick, 250);
 }
 
 export function stopTimer() {
+  if (state.isRunning) {
+    // Catch up to this exact moment first. This can finish the timer.
+    tick();
+    if (!state.isRunning) return;
+  }
   state.isRunning = false;
   startStopBtn.textContent = 'RESUME';
   menuBtn.classList.add('visible');
@@ -257,6 +289,8 @@ export function stopTimer() {
     clearInterval(state.interval);
     state.interval = null;
   }
+  cancelChimes();
+  updateSoundBlockedWarning();
   releaseWakeLock();
 }
 
@@ -273,13 +307,11 @@ export function resetTimer() {
 
 // Starts a brand new timer from the sessions input. Returns false if the input is invalid.
 export function startNewTimer() {
-  // Initialize audio on user interaction to avoid autoplay restrictions
-  shimmerSound.load();
-
   if (state.interval) {
     clearInterval(state.interval);
     state.interval = null;
   }
+  cancelChimes();
   state.isRunning = false;
   document.body.classList.remove('rest-mode');
   document.body.classList.remove('timer-completed');
@@ -314,17 +346,8 @@ export function restoreTimerProgress() {
 
     // If the timer was running, subtract the time that passed while away
     if (progress.isRunning) {
-      let remaining = Math.floor((Date.now() - progress.timestamp) / 1000);
-      while (remaining > 0 && state.currentBlockIndex < state.blocks.length) {
-        if (state.timeRemaining[state.currentBlockIndex] > remaining) {
-          state.timeRemaining[state.currentBlockIndex] -= remaining;
-          remaining = 0;
-        } else {
-          remaining -= state.timeRemaining[state.currentBlockIndex];
-          state.timeRemaining[state.currentBlockIndex] = 0;
-          state.currentBlockIndex++;
-        }
-      }
+      const away = Math.floor((Date.now() - progress.timestamp) / 1000);
+      state.currentBlockIndex = advance(state.timeRemaining, state.currentBlockIndex, away);
     }
 
     // Timer completed while away
