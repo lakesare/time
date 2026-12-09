@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-v12';
+const CACHE_NAME = 'pomodoro-v13';
 const urlsToCache = [
   '/time/',
   '/time/index.html',
@@ -26,7 +26,9 @@ self.addEventListener('install', event => {
       .then(cache => {
         console.log('Opened cache');
         cache.add(FONT_URL).catch(() => {});
-        return cache.addAll(urlsToCache);
+        // Skip the browser's HTTP cache (GitHub Pages lets it keep files for 10 minutes),
+        // otherwise this could store files from the previous deploy
+        return cache.addAll(urlsToCache.map(url => new Request(url, { cache: 'reload' })));
       })
       .then(() => self.skipWaiting()) // Immediately activate new service worker
   );
@@ -36,7 +38,9 @@ self.addEventListener('install', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
-  // Network-first for HTML, CSS and JS (so users get updates immediately when online)
+  // Network-first for HTML, CSS and JS (so users get updates immediately when online).
+  // `no-cache` makes the browser check every file with the server instead of reusing its 10-minute
+  // HTTP cache, which could otherwise mix a new index.html with old JS from the previous deploy.
   if (event.request.mode === 'navigate' ||
       url.pathname === '/time/' ||
       url.pathname === '/time/index.html' ||
@@ -44,13 +48,15 @@ self.addEventListener('fetch', event => {
       url.pathname.endsWith('.css') ||
       url.pathname.endsWith('.js')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then(response => {
           // Update cache with the fresh file
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, responseClone);
-          });
+          if (response.ok) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(event.request, responseClone);
+            });
+          }
           return response;
         })
         .catch(() => {
