@@ -25,38 +25,6 @@ body.rest-mode h1 {
   color: #e4dbc9;
 }
 
-/* Manual rotation of the whole page (menu > ROTATE 90deg) */
-html[data-rotation] {
-  overflow: hidden;
-}
-
-html[data-rotation] body {
-  height: 100%;
-  min-height: 0;
-  overflow: auto;
-}
-
-html[data-rotation="180"] {
-  width: 100vw;
-  height: 100vh;
-  transform: rotate(180deg);
-}
-
-html[data-rotation="90"],
-html[data-rotation="270"] {
-  width: 100vh;
-  height: 100vw;
-  transform-origin: top left;
-}
-
-html[data-rotation="90"] {
-  transform: rotate(90deg) translateY(-100%);
-}
-
-html[data-rotation="270"] {
-  transform: rotate(270deg) translateX(-100%);
-}
-
 .container {
   max-width: 600px;
   width: 100%;

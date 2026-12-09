@@ -1,7 +1,7 @@
 // Entry point: wires up event listeners and boots the app
 import { state } from './state.js';
 import {
-  applySettingsBtn, startStopBtn, resetBtn, menuBtn, rotateBtn, displaySettingsBtn,
+  applySettingsBtn, startStopBtn, resetBtn, menuBtn, displaySettingsBtn,
   stopTimerBtn, closeModalBtn, copyLinkBtn, menuOverlay, settingsModal,
   showWorkNumbersCheckbox, largeTimeCheckbox, workColorPicker, colorPresets,
   sessionsInput, startWithRestCheckbox,
@@ -10,7 +10,7 @@ import { saveTimerConfig, saveTimerProgress } from './storage.js';
 import { startNewTimer, startTimer, stopTimer, resetTimer, restoreTimerProgress } from './timer.js';
 import {
   openMenu, closeMenu, openSettingsModal, closeSettingsModal, applyDisplaySettings,
-  updateSelectedColorPreset, selectColorPreset, rotateBy90, goToSetup,
+  updateSelectedColorPreset, selectColorPreset, goToSetup,
   saveToTimersList, renderSavedTimers, copyTimerLink, loadSettings,
 } from './ui.js';
 import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
@@ -38,7 +38,6 @@ resetBtn.addEventListener('click', resetTimer);
 // ----- Menu -----
 
 menuBtn.addEventListener('click', openMenu);
-rotateBtn.addEventListener('click', rotateBy90);
 displaySettingsBtn.addEventListener('click', openSettingsModal);
 stopTimerBtn.addEventListener('click', goToSetup);
 

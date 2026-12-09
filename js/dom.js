@@ -13,7 +13,6 @@ export const closeModalBtn = $('closeModalBtn');
 export const startStopBtn = $('startStopBtn');
 export const resetBtn = $('resetBtn');
 export const menuBtn = $('menuBtn');
-export const rotateBtn = $('rotateBtn');
 export const currentTime = $('currentTime');
 export const soundBlockedBtn = $('soundBlockedBtn');
 export const installButton = $('installButton');

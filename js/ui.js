@@ -1,4 +1,4 @@
-// Menu, display settings modal, rotation, color presets and the saved timers list
+// Menu, display settings modal, color presets and the saved timers list
 import { state } from './state.js';
 import {
   menuOverlay, settingsModal,
@@ -6,7 +6,7 @@ import {
   sessionsInput, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadDisplaySettings, saveDisplaySettings, loadRotation, saveRotation, loadTimerConfig,
+  loadDisplaySettings, saveDisplaySettings, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
 import { regenerateBlocksWithSettings, showSetupScreen } from './timer.js';
@@ -57,22 +57,6 @@ export function selectColorPreset(preset) {
   workColorPicker.value = preset.getAttribute('data-color');
   applyDisplaySettings();
   updateSelectedColorPreset();
-}
-
-// ----- Rotation -----
-
-export function applyRotation() {
-  if (state.rotation === 0) {
-    document.documentElement.removeAttribute('data-rotation');
-  } else {
-    document.documentElement.setAttribute('data-rotation', state.rotation);
-  }
-}
-
-export function rotateBy90() {
-  state.rotation = (state.rotation + 90) % 360;
-  applyRotation();
-  saveRotation();
 }
 
 // ----- Setup screen -----
@@ -160,8 +144,6 @@ export function copyTimerLink(copyLinkBtn) {
 // ----- Initial load -----
 
 export function loadSettings() {
-  loadRotation();
-  applyRotation();
   loadDisplaySettings();
   loadTimerConfig();
   applyDisplaySettings();

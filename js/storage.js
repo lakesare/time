@@ -29,19 +29,6 @@ export function saveDisplaySettings() {
   localStorage.setItem('workColor', workColorPicker.value);
 }
 
-// ----- Rotation -----
-
-export function loadRotation() {
-  const savedRotation = parseInt(localStorage.getItem('rotation'), 10);
-  if ([90, 180, 270].includes(savedRotation)) {
-    state.rotation = savedRotation;
-  }
-}
-
-export function saveRotation() {
-  localStorage.setItem('rotation', state.rotation);
-}
-
 // ----- Last timer configuration -----
 
 export function loadTimerConfig() {
