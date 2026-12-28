@@ -1,18 +1,17 @@
 // Entry point: wires up event listeners and boots the app
 import { state } from './state.js';
 import {
-  applySettingsBtn, startStopBtn, resetBtn, menuBtn, displaySettingsBtn,
-  stopTimerBtn, closeModalBtn, copyLinkBtn, menuOverlay, settingsModal,
-  showWorkNumbersCheckbox, largeTimeCheckbox, houseOptions,
+  applySettingsBtn, startStopBtn, menuBtn,
+  stopTimerBtn, closeMenuBtn, copyLinkBtn, menuOverlay, houseOptions, compactCheckbox,
   sessionsInput, startWithRestCheckbox,
 } from './dom.js';
 import { saveTimerConfig, saveTimerProgress } from './storage.js';
-import { startNewTimer, startTimer, stopTimer, resetTimer, restoreTimerProgress } from './timer.js';
+import { startNewTimer, startTimer, stopTimer, restoreTimerProgress } from './timer.js';
 import {
-  openMenu, closeMenu, openSettingsModal, closeSettingsModal, applyDisplaySettings,
-  goToSetup,
+  openMenu, closeMenu, applyHouse, applyCompact, goToSetup,
   saveToTimersList, renderSavedTimers, renderInputTiles, copyTimerLink, loadSettings,
 } from './ui.js';
+import { setupAdjust } from './adjust.js';
 import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
 
 // ----- Timer controls -----
@@ -21,7 +20,6 @@ applySettingsBtn.addEventListener('click', () => {
   if (startNewTimer()) {
     saveTimerConfig();
     saveToTimersList();
-    applyDisplaySettings();
   }
 });
 
@@ -33,32 +31,20 @@ startStopBtn.addEventListener('click', () => {
   }
 });
 
-resetBtn.addEventListener('click', resetTimer);
+setupAdjust();
 
 // ----- Menu -----
 
 menuBtn.addEventListener('click', openMenu);
-displaySettingsBtn.addEventListener('click', openSettingsModal);
 stopTimerBtn.addEventListener('click', goToSetup);
+closeMenuBtn.addEventListener('click', closeMenu);
+houseOptions.forEach(option => option.addEventListener('change', applyHouse));
+compactCheckbox.addEventListener('change', applyCompact);
 
 // Close menu when clicking outside
 menuOverlay.addEventListener('click', (e) => {
   if (e.target === menuOverlay) closeMenu();
 });
-
-// ----- Display settings modal -----
-
-closeModalBtn.addEventListener('click', closeSettingsModal);
-
-// Close modal when clicking outside
-settingsModal.addEventListener('click', (e) => {
-  if (e.target === settingsModal) closeSettingsModal();
-});
-
-// Apply display settings in real-time as inputs change
-showWorkNumbersCheckbox.addEventListener('change', applyDisplaySettings);
-largeTimeCheckbox.addEventListener('change', applyDisplaySettings);
-houseOptions.forEach(option => option.addEventListener('change', applyDisplaySettings));
 
 // ----- Setup screen -----
 
@@ -88,7 +74,6 @@ function handleUrlQuery() {
   startWithRestCheckbox.checked = startWithRest;
 
   if (!startNewTimer()) return false;
-  applyDisplaySettings();
 
   // Remove query from URL without reload
   history.replaceState({}, '', window.location.pathname);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#34100f">
   <meta name="description" content="A simple and elegant pomodoro timer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,33 +23,29 @@
     <symbol id="symbolRest" viewBox="-11.5 -11.5 23 23"><path d="M10.4-3.2L7.2-4.6C5.8-5.6 3.8-5 3-3.4C.6-7.4-4-9.8-9.4-9.6C-6.8-7.6-5.4-5-4.4-2.2C-3.9-.8-3.2.4-2.2 1.4L-10.4 6.2L-5.6 6.2L-7 9.4C-3.4 8.2-.6 6.4 1.6 4.4C5 3.6 7 1.2 7.3-2.2Z"/></symbol>
   </svg>
 
+  <!-- Velvet with gilt lines, and the dust behind everything -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="velvet"></div>
+    <div class="gilt">
+      <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+      <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+      <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+      <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+    </div>
+    <canvas class="dust" id="dustBack"></canvas>
+  </div>
+
   <div class="container">
     <h1>Pomodoro</h1>
 
-    <button class="sound-blocked-button" id="soundBlockedBtn" hidden>SOUND IS OFF, TAP TO TURN ON</button>
+    <button class="plate sound-blocked-button" id="soundBlockedBtn" hidden>Sound is off, tap to turn on</button>
 
-    <!-- Menu Overlay -->
+    <!-- Menu -->
     <div class="menu-overlay" id="menuOverlay">
-      <div class="menu-buttons">
-        <button id="displaySettingsBtn">DISPLAY SETTINGS</button>
-        <button id="stopTimerBtn">STOP THIS TIMER</button>
-      </div>
-    </div>
-
-    <!-- Display Settings Modal -->
-    <div class="settings-modal" id="settingsModal">
-      <div class="settings-modal-content">
-        <div class="settings-title">Display Settings</div>
-
-        <div class="checkbox-container">
-          <input type="checkbox" id="showWorkNumbersCheckbox">
-          <label for="showWorkNumbersCheckbox">Show number in the work rectangle</label>
-        </div>
-
-        <div class="checkbox-container">
-          <input type="checkbox" id="largeTimeCheckbox" checked>
-          <label for="largeTimeCheckbox">Bigger font for time</label>
-        </div>
+      <div class="dialog">
+        <button class="close-cross" id="closeMenuBtn" aria-label="Close">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg>
+        </button>
 
         <fieldset class="house-picker">
           <legend>House</legend>
@@ -69,13 +65,41 @@
           </div>
         </fieldset>
 
-        <button class="close-modal-btn" id="closeModalBtn">CLOSE</button>
+        <div class="checkbox-container compact-option">
+          <input type="checkbox" id="compactCheckbox">
+          <label for="compactCheckbox">Compact, no dial</label>
+        </div>
+
+        <button class="plate" id="stopTimerBtn">Stop this timer</button>
+      </div>
+    </div>
+
+    <!-- Opens when a block is tapped: go to that session and set its time -->
+    <div class="menu-overlay" id="adjustOverlay">
+      <div class="dialog">
+        <div class="adjust-title">
+          <svg aria-hidden="true"><use id="adjustSymbol" href="#symbolWork"/></svg>
+          <span id="adjustTitle"></span>
+        </div>
+        <div class="adjust-time" id="adjustTime"></div>
+        <div class="adjust-bar" id="adjustBar">
+          <div class="block-channel"><div class="block-fill"></div></div>
+          <input type="range" id="adjustSlider" min="0" step="1" aria-label="Time left">
+        </div>
+        <div class="adjust-steps">
+          <button class="plate" data-minutes="-5" aria-label="5 minutes less">−5</button>
+          <button class="plate" data-minutes="-1" aria-label="1 minute less">−1</button>
+          <button class="plate" data-minutes="1" aria-label="1 minute more">+1</button>
+          <button class="plate" data-minutes="5" aria-label="5 minutes more">+5</button>
+        </div>
+        <button class="plate" id="adjustConfirmBtn"></button>
+        <button class="plate" id="adjustCancelBtn">Cancel</button>
       </div>
     </div>
 
     <!-- Timer Setup Screen -->
     <div class="setup-panel" id="setupPanel">
-      <button class="install-button" id="installButton">INSTALL APP</button>
+      <button class="plate install-button" id="installButton">Install app</button>
 
       <div class="saved-timers" id="savedTimersSection" style="display: none;">
         <div class="setup-label">Saved timers</div>
@@ -94,27 +118,18 @@
         <span class="copy-link" id="copyLinkBtn">Copy link</span>
       </div>
 
-      <button class="apply-settings-btn" id="applySettingsBtn">START NEW TIMER</button>
+      <div class="plate-slot">
+        <button class="plate large" id="applySettingsBtn">Start new timer</button>
+      </div>
     </div>
 
     <div class="timer-section hidden" id="timerSection">
-      <!-- Velvet with gilt lines, and the dust behind everything -->
-      <div class="backdrop" aria-hidden="true">
-        <div class="velvet"></div>
-        <div class="gilt">
-          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
-          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
-          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
-          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
-        </div>
-        <canvas class="dust" id="dustBack"></canvas>
-      </div>
-
       <div class="dial-space">
         <div class="dial" id="dial">
           <div class="dial-halo"></div>
           <div class="crown-stem"></div>
-          <button class="crown" id="menuBtn" aria-label="Menu"></button>
+          <button class="crown" id="startStopBtn"></button>
+          <button class="pusher" id="menuBtn" aria-label="Menu" title="Menu"></button>
           <div class="dial-case"></div>
           <div class="dial-groove"></div>
           <div class="dial-track"></div>
@@ -134,13 +149,6 @@
       </div>
 
       <div class="timer-blocks" id="timerBlocks">
-      </div>
-
-      <div class="controls">
-        <div class="plate-slot">
-          <button id="startStopBtn">Start</button>
-        </div>
-        <button id="resetBtn">RESET</button>
       </div>
 
       <canvas class="dust dust-front" id="dustFront" aria-hidden="true"></canvas>

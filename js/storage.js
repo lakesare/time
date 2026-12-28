@@ -1,36 +1,34 @@
 // Everything that reads or writes localStorage
 import { state } from './state.js';
 import {
-  sessionsInput, startWithRestCheckbox,
-  showWorkNumbersCheckbox, largeTimeCheckbox, houseOptions,
+  sessionsInput, startWithRestCheckbox, houseOptions, compactCheckbox,
 } from './dom.js';
 
-// ----- Display settings -----
+// ----- House theme -----
 
 export function getHouse() {
   return Array.from(houseOptions).find(option => option.checked).value;
 }
 
-export function loadDisplaySettings() {
-  const showWorkNumbers = localStorage.getItem('showWorkNumbers');
-  const largeTime = localStorage.getItem('largeTime');
+export function loadHouse() {
   const house = localStorage.getItem('house');
-
-  if (showWorkNumbers !== null) {
-    showWorkNumbersCheckbox.checked = showWorkNumbers === 'true';
-  }
-  if (largeTime !== null) {
-    largeTimeCheckbox.checked = largeTime === 'true';
-  }
   houseOptions.forEach(option => {
     if (option.value === house) option.checked = true;
   });
 }
 
-export function saveDisplaySettings() {
-  localStorage.setItem('showWorkNumbers', showWorkNumbersCheckbox.checked);
-  localStorage.setItem('largeTime', largeTimeCheckbox.checked);
+export function saveHouse() {
   localStorage.setItem('house', getHouse());
+}
+
+// ----- Compact mode -----
+
+export function loadCompact() {
+  compactCheckbox.checked = localStorage.getItem('compact') === 'true';
+}
+
+export function saveCompact() {
+  localStorage.setItem('compact', compactCheckbox.checked);
 }
 
 // ----- Last timer configuration -----
@@ -98,6 +96,8 @@ export function saveTimerProgress() {
 
   const progress = {
     timeRemaining,
+    // Not always what is in `sessions`: a session can be made longer while the timer runs
+    durations: Array.from(state.blocks).map(block => Number(block.dataset.duration)),
     currentBlockIndex: state.currentBlockIndex,
     isRunning: state.isRunning,
     timerStarted: state.timerStarted,

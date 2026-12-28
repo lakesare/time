@@ -5,8 +5,8 @@
   "id": "/time/",
   "start_url": "/time/",
   "display": "fullscreen",
-  "background_color": "#f5f1e8",
-  "theme_color": "#f5f1e8",
+  "background_color": "#34100f",
+  "theme_color": "#34100f",
   "icons": [
     {
       "src": "/time/icon-192.png",

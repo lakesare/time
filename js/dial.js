@@ -98,5 +98,7 @@ export function updateDial() {
   });
 
   const current = state.blocks[state.currentBlockIndex];
-  dialLabel.textContent = current ? (isRest(current) ? 'Rest' : 'Work') : '';
+  if (!current) dialLabel.textContent = '';
+  else if (state.isRunning) dialLabel.textContent = isRest(current) ? 'Rest' : 'Work';
+  else dialLabel.textContent = state.timerStarted ? 'Paused' : 'Press the button';
 }

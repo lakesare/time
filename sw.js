@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-v15';
+const CACHE_NAME = 'pomodoro-v20';
 const urlsToCache = [
   '/time/',
   '/time/index.html',
@@ -10,6 +10,7 @@ const urlsToCache = [
   '/time/js/pwa.js',
   '/time/js/timer.js',
   '/time/js/dial.js',
+  '/time/js/adjust.js',
   '/time/js/dust.js',
   '/time/js/ui.js',
   '/time/js/sound.js',

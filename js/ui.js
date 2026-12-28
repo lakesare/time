@@ -1,16 +1,15 @@
-// Menu, display settings modal and the saved timers list
+// Menu, house theme and the saved timers list
 import { state } from './state.js';
 import {
-  menuOverlay, settingsModal,
-  largeTimeCheckbox, showWorkNumbersCheckbox,
+  menuOverlay, compactCheckbox,
   sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadDisplaySettings, saveDisplaySettings, getHouse, loadTimerConfig,
+  loadHouse, saveHouse, getHouse, loadCompact, saveCompact, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
-import { parseDurations, regenerateBlocksWithSettings, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
-import { colorDust } from './dust.js';
+import { parseDurations, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
+import { colorDust, updateDust } from './dust.js';
 
 // ----- Menu -----
 
@@ -22,30 +21,21 @@ export function closeMenu() {
   menuOverlay.classList.remove('visible');
 }
 
-// ----- Display settings modal -----
+// ----- House theme -----
 
-export function openSettingsModal() {
-  closeMenu();
-  settingsModal.classList.add('visible');
-}
-
-export function closeSettingsModal() {
-  applyDisplaySettings();
-  settingsModal.classList.remove('visible');
-}
-
-export function applyDisplaySettings() {
-  document.body.classList.toggle('setting-large-time', largeTimeCheckbox.checked);
+export function applyHouse() {
   document.documentElement.dataset.house = getHouse();
   colorDust();
   updateThemeColor();
+  saveHouse();
+}
 
-  // Regenerate blocks if a timer exists, to apply "show work numbers"
-  if (state.blocks.length > 0) {
-    regenerateBlocksWithSettings();
-  }
+// ----- Compact mode: a window with a large number instead of the dial -----
 
-  saveDisplaySettings();
+export function applyCompact() {
+  document.body.classList.toggle('compact', compactCheckbox.checked);
+  updateDust();
+  saveCompact();
 }
 
 // ----- Setup screen -----
@@ -71,14 +61,18 @@ export function saveToTimersList() {
 // Fills `container` with a row of tiles, one per session. Work and rest differ by color, and widths
 // are proportional to the durations.
 function renderSessionTiles(container, sessions, startWithRest) {
+  const durations = parseDurations(sessions);
   container.innerHTML = '';
+  container.style.setProperty('--count', durations.length);
 
-  parseDurations(sessions).forEach((seconds, index) => {
+  durations.forEach((seconds, index) => {
     const isRest = (index % 2 === 0) === startWithRest;
     const tile = document.createElement('span');
     tile.className = `session-tile ${isRest ? 'rest' : 'work'}`;
     tile.style.setProperty('--minutes', seconds / 60);
-    tile.textContent = seconds % 60 === 0 ? seconds / 60 : `${seconds}s`;
+    const text = String(seconds % 60 === 0 ? seconds / 60 : `${seconds}s`);
+    tile.innerHTML = `<span>${text}</span>`;
+    tile.style.setProperty('--characters', text.length);
     tile.title = isRest ? 'Rest' : 'Work';
     container.appendChild(tile);
   });
@@ -103,7 +97,6 @@ export function renderSavedTimers() {
   savedTimers.forEach((timer, index) => {
     const chip = document.createElement('div');
     chip.className = 'saved-timer-chip';
-    chip.style.cursor = 'pointer';
 
     const tiles = document.createElement('div');
     tiles.className = 'session-tiles';
@@ -157,7 +150,9 @@ export function copyTimerLink(copyLinkBtn) {
 // ----- Initial load -----
 
 export function loadSettings() {
-  loadDisplaySettings();
+  loadHouse();
   loadTimerConfig();
-  applyDisplaySettings();
+  applyHouse();
+  loadCompact();
+  applyCompact();
 }

@@ -4,7 +4,6 @@ import { dial, dustBack, dustFront, dustFace } from './dom.js';
 
 // All sizes below are for a dial of this width, and scale with the real one
 const DIAL_WIDTH = 359;
-const FACE_WIDTH = 253;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -82,7 +81,12 @@ function paint(canvas, particles, { x, y, inner, outer, scale }, t, alpha) {
 
 function paintAll() {
   const rect = dial.getBoundingClientRect();
-  if (rect.width === 0) return;
+  // Back on the setup screen: don't leave the last frame of dust on its velvet
+  if (rect.width === 0) {
+    dustBack.getContext('2d').clearRect(0, 0, dustBack.width, dustBack.height);
+    strength = 0;
+    return;
+  }
 
   const scale = rect.width / DIAL_WIDTH;
   const x = rect.left + rect.width / 2;
@@ -95,9 +99,10 @@ function paintAll() {
     { x, y, inner: 172 * scale, outer, scale }, time, strength);
   paint(dustFront, inFront.slice(0, Math.round(inFront.length * share)),
     { x, y, inner: 60 * scale, outer, scale }, time * 1.3, strength * 0.9);
-  const faceCenter = FACE_WIDTH / 2 * scale;
+  // The face is round, or a wide window in compact mode, which cuts off what doesn't fit
+  const { clientWidth, clientHeight } = dustFace;
   paint(dustFace, inFace,
-    { x: faceCenter, y: faceCenter, inner: 20 * scale, outer: 118 * scale, scale }, time, strength * 0.75);
+    { x: clientWidth / 2, y: clientHeight / 2, inner: 20 * scale, outer: clientWidth * 0.47, scale }, time, strength * 0.75);
 }
 
 function frame(now) {

@@ -2,7 +2,7 @@
 import { state } from './state.js';
 import {
   timerBlocks, setupPanel, timerSection, startStopBtn, currentTime, themeColor,
-  sessionsInput, startWithRestCheckbox, showWorkNumbersCheckbox,
+  sessionsInput, startWithRestCheckbox,
 } from './dom.js';
 import { clearTimerProgress, loadTimerProgress } from './storage.js';
 import { buildDial, updateDial } from './dial.js';
@@ -48,41 +48,36 @@ export function generateTimerBlocks() {
   state.timeRemaining = [];
 
   const startWithRest = startWithRestCheckbox.checked;
-  const showWorkNumbers = showWorkNumbersCheckbox.checked;
 
-  let firstWorkSeen = false;
   durations.forEach((duration, index) => {
     const type = startWithRest
       ? (index % 2 === 0 ? 'rest' : 'work')
       : (index % 2 === 0 ? 'work' : 'rest');
-    const typeCount = startWithRest
-      ? (type === 'work' ? Math.floor((index + 1) / 2) : Math.floor(index / 2) + 1)
-      : (Math.floor(index / 2) + 1);
-    const isFirstWork = type === 'work' && !firstWorkSeen;
-    if (type === 'work') firstWorkSeen = true;
-    createBlock(type, typeCount, duration, index, isFirstWork, showWorkNumbers);
+    createBlock(type, duration, index);
   });
 
   state.blocks = document.querySelectorAll('.timer-block');
+  // For the height of the blocks, see style.css
+  timerBlocks.style.setProperty('--work-count', timerBlocks.querySelectorAll('.work').length);
+  timerBlocks.style.setProperty('--rest-count', timerBlocks.querySelectorAll('.rest').length);
   buildDial();
   return true;
 }
 
-function createBlock(type, number, duration, index, isFirstWork = false, showWorkNumbers = true) {
+function createBlock(type, duration, index) {
   const block = document.createElement('div');
-  block.className = `timer-block ${type}${isFirstWork ? ' first-work' : ''}`;
+  block.className = `timer-block ${type}`;
   block.dataset.index = index;
   block.dataset.duration = duration;
-
-  const label = type === 'work'
-    ? (showWorkNumbers ? `Work (${number})` : `Work`)
-    : `Rest`;
+  // Tapping a block opens the window from adjust.js
+  block.tabIndex = 0;
+  block.setAttribute('role', 'button');
 
   const content = `
     <div class="block-content">
       <span class="block-label">
         <svg aria-hidden="true"><use href="#${type === 'work' ? 'symbolWork' : 'symbolRest'}"/></svg>
-        <span>${label}</span>
+        <span>${type === 'work' ? 'Work' : 'Rest'}</span>
       </span>
       <span class="block-time">${formatTime(duration)}</span>
     </div>
@@ -98,43 +93,6 @@ function createBlock(type, number, duration, index, isFirstWork = false, showWor
 
   timerBlocks.appendChild(block);
   state.timeRemaining[index] = duration;
-}
-
-// Rebuilds the blocks with the current display settings, keeping timer state intact
-export function regenerateBlocksWithSettings() {
-  const showWorkNumbers = showWorkNumbersCheckbox.checked;
-
-  const blockData = Array.from(state.blocks).map(block => ({
-    duration: parseInt(block.dataset.duration),
-    type: block.classList.contains('work') ? 'work' : 'rest',
-    isCompleted: block.classList.contains('completed'),
-  }));
-  const savedTimeRemaining = [...state.timeRemaining];
-
-  timerBlocks.innerHTML = '';
-
-  let firstWorkSeen = false;
-  blockData.forEach((data, index) => {
-    const typeCount = blockData.slice(0, index + 1).filter(b => b.type === data.type).length;
-    const isFirstWork = data.type === 'work' && !firstWorkSeen;
-    if (data.type === 'work') firstWorkSeen = true;
-    createBlock(data.type, typeCount, data.duration, index, isFirstWork, showWorkNumbers);
-  });
-
-  // createBlock overwrites timeRemaining, so restore it
-  state.timeRemaining = savedTimeRemaining;
-
-  state.blocks = document.querySelectorAll('.timer-block');
-  state.blocks.forEach((block, index) => {
-    if (blockData[index].isCompleted) {
-      markBlockCompleted(block);
-    } else if (index === state.currentBlockIndex) {
-      updateBlockDisplay(index);
-      if (state.timerStarted || state.isRunning) {
-        block.classList.add('active');
-      }
-    }
-  });
 }
 
 // ----- Display updates -----
@@ -156,10 +114,11 @@ function showCurrentTime(seconds) {
   currentTime.classList.toggle('long', text.length > 5);
 }
 
-// The button is a latch: it stays pressed in while the timer runs
-function setStartStopLabel(label) {
-  startStopBtn.textContent = label;
-  startStopBtn.classList.toggle('pressed', label === 'Pause' || label === 'Completed');
+// The crown is a latch: it stays pressed in while the timer runs
+function updateCrown() {
+  startStopBtn.setAttribute('aria-label', state.isRunning ? 'Pause' : 'Start');
+  startStopBtn.classList.toggle('pressed', state.isRunning);
+  updateDial();
 }
 
 export function updateBlockDisplay(index) {
@@ -181,17 +140,15 @@ export function updateRestMode() {
 
 // ----- Screens -----
 
-// The browser's own bars take the color of the screen
+// The browser's own bars take the color of the velvet
 export function updateThemeColor() {
-  const velvet = getComputedStyle(document.documentElement).getPropertyValue('--velvet-2').trim();
-  themeColor.content = document.body.classList.contains('screen-timer') ? velvet : '#f5f1e8';
+  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--velvet-2').trim();
 }
 
 function switchToTimerScreen() {
   setupPanel.classList.add('hidden');
   timerSection.classList.remove('hidden');
   document.body.classList.add('screen-timer');
-  updateThemeColor();
 }
 
 // Switches from the setup panel to a fresh, not yet started timer
@@ -200,7 +157,7 @@ export function showTimerScreen() {
   state.currentBlockIndex = 0;
   state.isRunning = false;
   state.timerStarted = false;
-  setStartStopLabel('Start');
+  updateCrown();
   startStopBtn.disabled = false;
 }
 
@@ -208,7 +165,6 @@ export function showSetupScreen() {
   setupPanel.classList.remove('hidden');
   timerSection.classList.add('hidden');
   document.body.classList.remove('screen-timer');
-  updateThemeColor();
   document.body.classList.remove('rest-mode');
 }
 
@@ -247,7 +203,7 @@ function completeTimer() {
   }
   cancelChimes();
   updateSoundBlockedWarning();
-  setStartStopLabel('Completed');
+  updateCrown();
   startStopBtn.disabled = true;
   currentTime.textContent = 'Completed!';
   currentTime.classList.remove('long');
@@ -288,6 +244,53 @@ function tick() {
   scheduleUpcomingChimes();
 }
 
+// Moves the timer to a session, with `seconds` of it left. The ones before it count as finished,
+// the ones after it start over. A running timer keeps running from there.
+export function goToSession(index, seconds) {
+  const { blocks } = state;
+
+  if (seconds > Number(blocks[index].dataset.duration)) {
+    blocks[index].dataset.duration = seconds;
+    buildDial();
+  }
+
+  state.currentBlockIndex = index;
+  state.timeRemaining = Array.from(blocks).map((block, i) => {
+    if (i < index) return 0;
+    return i === index ? seconds : Number(block.dataset.duration);
+  });
+
+  blocks.forEach((block, i) => {
+    block.classList.remove('active', 'completed');
+    if (i < index) {
+      markBlockCompleted(block);
+    } else {
+      block.style.setProperty('--remaining', '100%');
+      setBlockTime(block, formatTime(state.timeRemaining[i]));
+    }
+  });
+  updateBlockDisplay(index);
+
+  // Going back from a timer that was already completed
+  if (document.body.classList.contains('timer-completed')) {
+    document.body.classList.remove('timer-completed');
+    startStopBtn.disabled = false;
+    updateCrown();
+  }
+
+  if (state.timerStarted) {
+    blocks[index].classList.add('active');
+    updateRestMode();
+  }
+  if (state.isRunning) {
+    state.runStartedAt = Date.now();
+    state.runStartIndex = index;
+    state.runStartRemaining = [...state.timeRemaining];
+    cancelChimes();
+    scheduleUpcomingChimes();
+  }
+}
+
 export function startTimer(silent = false) {
   if (state.isRunning) return;
 
@@ -296,7 +299,7 @@ export function startTimer(silent = false) {
   state.runStartedAt = Date.now();
   state.runStartIndex = state.currentBlockIndex;
   state.runStartRemaining = [...state.timeRemaining];
-  setStartStopLabel('Pause');
+  updateCrown();
   document.body.classList.remove('timer-completed');
   state.blocks[state.currentBlockIndex].classList.add('active');
   updateRestMode();
@@ -317,23 +320,13 @@ export function stopTimer() {
     if (!state.isRunning) return;
   }
   state.isRunning = false;
-  setStartStopLabel('Resume');
+  updateCrown();
   if (state.interval) {
     clearInterval(state.interval);
     state.interval = null;
   }
   cancelChimes();
   updateSoundBlockedWarning();
-  releaseWakeLock();
-}
-
-export function resetTimer() {
-  stopTimer();
-  clearTimerProgress();
-  showSetupScreen();
-  state.currentBlockIndex = 0;
-  startStopBtn.disabled = false;
-  document.body.classList.remove('timer-completed');
   releaseWakeLock();
 }
 
@@ -374,6 +367,10 @@ export function restoreTimerProgress() {
       return false;
     }
 
+    if (progress.durations?.length === state.blocks.length) {
+      state.blocks.forEach((block, i) => { block.dataset.duration = progress.durations[i]; });
+      buildDial();
+    }
     state.timeRemaining = progress.timeRemaining;
     state.currentBlockIndex = progress.currentBlockIndex;
 
@@ -405,11 +402,11 @@ export function restoreTimerProgress() {
     if (progress.isRunning) {
       startTimer(true);
     } else if (state.timerStarted) {
-      setStartStopLabel('Resume');
+      updateCrown();
       state.blocks[state.currentBlockIndex].classList.add('active');
       updateRestMode();
     } else {
-      setStartStopLabel('Start');
+      updateCrown();
     }
 
     return true;
