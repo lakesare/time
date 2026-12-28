@@ -3,7 +3,7 @@ import { state } from './state.js';
 import {
   menuOverlay, settingsModal,
   largeTimeCheckbox, showWorkNumbersCheckbox, workColorPicker, colorPresets,
-  sessionsInput, startWithRestCheckbox, savedTimersSection, savedTimersList,
+  sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
   loadDisplaySettings, saveDisplaySettings, loadTimerConfig,
@@ -78,23 +78,25 @@ export function saveToTimersList() {
   }
 }
 
-// A saved timer as a row of tiles, one per session. Work and rest differ by color, and widths are
-// proportional to the durations, on the same scale for all timers so that they can be compared.
-function createSessionTiles(timer) {
-  const tiles = document.createElement('div');
-  tiles.className = 'session-tiles';
+// Fills `container` with a row of tiles, one per session. Work and rest differ by color, and widths
+// are proportional to the durations.
+function renderSessionTiles(container, sessions, startWithRest) {
+  container.innerHTML = '';
 
-  parseDurations(timer.sessions).forEach((seconds, index) => {
-    const isRest = (index % 2 === 0) === timer.startWithRest;
+  parseDurations(sessions).forEach((seconds, index) => {
+    const isRest = (index % 2 === 0) === startWithRest;
     const tile = document.createElement('span');
     tile.className = `session-tile ${isRest ? 'rest' : 'work'}`;
     tile.style.setProperty('--minutes', seconds / 60);
     tile.textContent = seconds % 60 === 0 ? seconds / 60 : `${seconds}s`;
     tile.title = isRest ? 'Rest' : 'Work';
-    tiles.appendChild(tile);
+    container.appendChild(tile);
   });
+}
 
-  return tiles;
+// Shows what is typed into the sessions input. Call after changing the input or the checkbox from code.
+export function renderInputTiles() {
+  renderSessionTiles(sessionsInputTiles, sessionsInput.value, startWithRestCheckbox.checked);
 }
 
 export function renderSavedTimers() {
@@ -113,6 +115,10 @@ export function renderSavedTimers() {
     chip.className = 'saved-timer-chip';
     chip.style.cursor = 'pointer';
 
+    const tiles = document.createElement('div');
+    tiles.className = 'session-tiles';
+    renderSessionTiles(tiles, timer.sessions, timer.startWithRest);
+
     const deleteBtn = document.createElement('span');
     deleteBtn.className = 'saved-timer-delete';
     deleteBtn.textContent = '×';
@@ -123,11 +129,12 @@ export function renderSavedTimers() {
       if (e.target === deleteBtn) return;
       sessionsInput.value = timer.sessions;
       startWithRestCheckbox.checked = timer.startWithRest;
+      renderInputTiles();
     });
 
     deleteBtn.addEventListener('click', () => deleteSavedTimer(index));
 
-    chip.appendChild(createSessionTiles(timer));
+    chip.appendChild(tiles);
     chip.appendChild(deleteBtn);
     savedTimersList.appendChild(chip);
   });

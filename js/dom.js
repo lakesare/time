@@ -19,6 +19,7 @@ export const installButton = $('installButton');
 export const copyLinkBtn = $('copyLinkBtn');
 
 export const sessionsInput = $('sessionsInput');
+export const sessionsInputTiles = $('sessionsInputTiles');
 export const startWithRestCheckbox = $('startWithRestCheckbox');
 export const showWorkNumbersCheckbox = $('showWorkNumbersCheckbox');
 export const largeTimeCheckbox = $('largeTimeCheckbox');

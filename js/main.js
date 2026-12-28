@@ -11,7 +11,7 @@ import { startNewTimer, startTimer, stopTimer, resetTimer, restoreTimerProgress 
 import {
   openMenu, closeMenu, openSettingsModal, closeSettingsModal, applyDisplaySettings,
   updateSelectedColorPreset, selectColorPreset, goToSetup,
-  saveToTimersList, renderSavedTimers, copyTimerLink, loadSettings,
+  saveToTimersList, renderSavedTimers, renderInputTiles, copyTimerLink, loadSettings,
 } from './ui.js';
 import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
 
@@ -67,6 +67,8 @@ colorPresets.forEach(preset => {
 // ----- Setup screen -----
 
 copyLinkBtn.addEventListener('click', () => copyTimerLink(copyLinkBtn));
+sessionsInput.addEventListener('input', renderInputTiles);
+startWithRestCheckbox.addEventListener('change', renderInputTiles);
 
 // ----- Boot -----
 
@@ -102,6 +104,7 @@ function handleUrlQuery() {
 if (!handleUrlQuery()) {
   restoreTimerProgress();
 }
+renderInputTiles();
 
 // Save timer progress when page is hidden/closing
 document.addEventListener('visibilitychange', () => {

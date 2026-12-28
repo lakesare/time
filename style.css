@@ -320,21 +320,30 @@ button:disabled:hover {
   font-weight: 600;
 }
 
-.sessions-input {
-  font-family: 'Crimson Text', serif;
-  font-size: 1.3rem;
-  padding: 15px;
+.sessions-field {
   background: #fff;
   border: 2px solid #3d28177d;
   border-radius: 5px;
-  width: 100%;
-  resize: vertical;
+  overflow: hidden;
   margin-bottom: 20px;
 }
 
-.sessions-input:focus {
-  outline: none;
+.sessions-field:focus-within {
   border-color: #3d2817;
+}
+
+.sessions-input {
+  display: block;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.3rem;
+  padding: 7px 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  resize: none;
+  /* One line, growing when a long list of sessions wraps */
+  field-sizing: content;
 }
 
 .apply-settings-btn {
@@ -497,6 +506,19 @@ button:disabled:hover {
   min-width: min-content;
   padding: 8px 4px;
   text-align: center;
+}
+
+/* Under the input, the tiles share the full width */
+.sessions-field .session-tiles {
+  /* Keeps its place while the input is empty */
+  min-height: 40px;
+}
+
+.sessions-field .session-tile {
+  flex: calc(var(--minutes) * 60) 1 0;
+  font-weight: 600;
+  color: #3d2817;
+  line-height: 24px;
 }
 
 .session-tile.work {
