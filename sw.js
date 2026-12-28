@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-v39';
+const CACHE_NAME = 'pomodoro-v40';
 const urlsToCache = [
   '/time/',
   '/time/index.html',
@@ -16,8 +16,11 @@ const urlsToCache = [
   '/time/js/sound.js',
   '/time/js/chimeData.js',
   '/time/manifest.json',
+  '/time/icon.svg',
   '/time/icon-192.png',
   '/time/icon-512.png',
+  '/time/icon-maskable-512.png',
+  '/time/apple-touch-icon.png',
 ];
 // Nice to have offline, but not worth failing the whole install over
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Italiana&family=Jost:wght@500&display=swap';

@@ -1,6 +1,6 @@
 {
-  "name": "Pomodoro Timer",
-  "short_name": "Pomodoro",
+  "name": "Cairn – Pomodoro Timer",
+  "short_name": "Cairn",
   "description": "A simple and elegant pomodoro timer",
   "id": "/time/",
   "start_url": "/time/",
@@ -19,6 +19,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/time/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
