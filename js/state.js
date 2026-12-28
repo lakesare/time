@@ -11,7 +11,6 @@ export const state = {
   runStartRemaining: [],
   timeRemaining: [],
   blocks: [],
-  maxDuration: 0,
   wakeLock: null,
   deferredPrompt: null,
 };

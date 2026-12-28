@@ -41,9 +41,6 @@ export function generateTimerBlocks() {
     return false;
   }
 
-  // Max duration is the reference for proportional block widths
-  state.maxDuration = Math.max(...durations);
-
   timerBlocks.innerHTML = '';
   state.blocks = [];
   state.timeRemaining = [];
@@ -78,16 +75,15 @@ function createBlock(type, number, duration, index, isFirstWork = false, showWor
     ? (showWorkNumbers ? `Work (${number})` : `Work`)
     : `Rest`;
 
-  const proportionalWidth = (duration / state.maxDuration) * 100;
-
-  block.innerHTML = `
-    <span class="active-dot"></span>
-    <div class="block-fill" style="width: ${proportionalWidth}%;"></div>
+  const content = `
     <div class="block-content">
       <span class="block-label">${label}</span>
       <span class="block-time">${formatTime(duration)}</span>
     </div>
   `;
+  // The colored fill has its own copy of the text and is cut off where the remaining time ends,
+  // so the text is readable both on the fill and next to it
+  block.innerHTML = `${content}<div class="block-fill" aria-hidden="true">${content}</div>`;
 
   timerBlocks.appendChild(block);
   state.timeRemaining[index] = duration;
@@ -132,21 +128,30 @@ export function regenerateBlocksWithSettings() {
 
 // ----- Display updates -----
 
+function setBlockTime(block, text) {
+  block.querySelectorAll('.block-time').forEach(el => { el.textContent = text; });
+}
+
 function markBlockCompleted(block) {
   block.classList.add('completed');
-  block.querySelector('.block-fill').style.width = '0%';
-  block.querySelector('.block-time').textContent = '00:00';
+  block.style.setProperty('--remaining', '0%');
+  setBlockTime(block, '✓');
+}
+
+function showCurrentTime(seconds) {
+  const text = formatTime(seconds);
+  currentTime.textContent = text;
+  // "120:00" needs a smaller font than "50:00" to fit on a phone
+  currentTime.classList.toggle('long', text.length > 5);
 }
 
 export function updateBlockDisplay(index) {
   const block = state.blocks[index];
   const remaining = state.timeRemaining[index];
 
-  block.querySelector('.block-time').textContent = formatTime(remaining);
-  currentTime.textContent = formatTime(remaining);
-
-  const proportionalWidth = (remaining / state.maxDuration) * 100;
-  block.querySelector('.block-fill').style.width = proportionalWidth + '%';
+  setBlockTime(block, formatTime(remaining));
+  block.style.setProperty('--remaining', `${(remaining / block.dataset.duration) * 100}%`);
+  showCurrentTime(remaining);
 }
 
 export function updateRestMode() {
@@ -321,7 +326,7 @@ export function startNewTimer() {
 
   showTimerScreen();
   if (state.timeRemaining.length > 0) {
-    currentTime.textContent = formatTime(state.timeRemaining[0]);
+    showCurrentTime(state.timeRemaining[0]);
   }
   return true;
 }
@@ -368,7 +373,7 @@ export function restoreTimerProgress() {
       }
     });
 
-    currentTime.textContent = formatTime(state.timeRemaining[state.currentBlockIndex]);
+    showCurrentTime(state.timeRemaining[state.currentBlockIndex]);
 
     state.timerStarted = progress.timerStarted || false;
     if (progress.isRunning) {
