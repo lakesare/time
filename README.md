@@ -1,4 +1,6 @@
-# Cairn – Pomodoro Timer Like I Want It
+# Cairn
+
+Pomodoro timer like I want it.
 
 Live: https://lakesare.github.io/time.
 
