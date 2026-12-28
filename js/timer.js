@@ -75,10 +75,7 @@ function createBlock(type, duration, index) {
 
   const content = `
     <div class="block-content">
-      <span class="block-label">
-        <svg aria-hidden="true"><use href="#${type === 'work' ? 'symbolWork' : 'symbolRest'}"/></svg>
-        <span>${type === 'work' ? 'Work' : 'Rest'}</span>
-      </span>
+      <span class="block-label">${type === 'work' ? 'Work' : 'Rest'}</span>
       <span class="block-time">${formatTime(duration)}</span>
     </div>
   `;
@@ -143,9 +140,9 @@ export function updateRestMode() {
 
 // ----- Screens -----
 
-// The browser's own bars take the color of the velvet
+// The browser's own bars take the color of the page
 export function updateThemeColor() {
-  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--velvet-2').trim();
+  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim();
 }
 
 function switchToTimerScreen() {

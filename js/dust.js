@@ -81,7 +81,7 @@ function paint(canvas, particles, { x, y, inner, outer, scale }, t, alpha) {
 
 function paintAll() {
   const rect = dial.getBoundingClientRect();
-  // Back on the setup screen: don't leave the last frame of dust on its velvet
+  // Back on the setup screen: don't leave the last frame of dust on it
   if (rect.width === 0) {
     dustBack.getContext('2d').clearRect(0, 0, dustBack.width, dustBack.height);
     strength = 0;

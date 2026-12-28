@@ -19,7 +19,6 @@ export const dustBack = $('dustBack');
 export const dustFront = $('dustFront');
 export const dustFace = $('dustFace');
 export const adjustOverlay = $('adjustOverlay');
-export const adjustSymbol = $('adjustSymbol');
 export const adjustTitle = $('adjustTitle');
 export const adjustTime = $('adjustTime');
 export const adjustBar = $('adjustBar');

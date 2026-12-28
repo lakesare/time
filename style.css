@@ -1,6 +1,6 @@
 /* ----- House themes ----- */
 
-/* --line is the metal of the house, for everything that is drawn or written.
+/* --ground is behind everything. --line is for everything that is drawn or written.
    --dust-* also color the glow behind the dial, and are read by dust.js. */
 :root,
 [data-house="gryffindor"] {
@@ -11,9 +11,7 @@
   --line-dim: #c6a254;
   --line: #dfc075;
   --line-bright: #f7e2ab;
-  --velvet-1: #5c1a1c;
-  --velvet-2: #34100f;
-  --velvet-3: #140605;
+  --ground: #34100f;
   --dust-core: #fffbe6;
   --dust-light: #ffe08a;
   --dust-mid: #f5b545;
@@ -28,9 +26,7 @@
   --line-dim: #b0b6b0;
   --line: #ccd2cc;
   --line-bright: #edf2ee;
-  --velvet-1: #1c4635;
-  --velvet-2: #0e261d;
-  --velvet-3: #040d0a;
+  --ground: #0e261d;
   --dust-core: #fbfff4;
   --dust-light: #d6f7c4;
   --dust-mid: #8fd9a0;
@@ -45,9 +41,7 @@
   --line-dim: #ca905e;
   --line: #e4ad7c;
   --line-bright: #fad1ab;
-  --velvet-1: #1f2e47;
-  --velvet-2: #111a2b;
-  --velvet-3: #05080f;
+  --ground: #111a2b;
   --dust-core: #fff6ea;
   --dust-light: #ffd29a;
   --dust-mid: #eb9f5a;
@@ -62,9 +56,7 @@
   --line-dim: #b89a5a;
   --line: #d1b77a;
   --line-bright: #ead9aa;
-  --velvet-1: #4c3c22;
-  --velvet-2: #271e12;
-  --velvet-3: #0d0905;
+  --ground: #271e12;
   --dust-core: #fffbe0;
   --dust-light: #ffe676;
   --dust-mid: #f7c834;
@@ -107,13 +99,15 @@
   box-sizing: border-box;
 }
 
-/* Everything is a line drawing: two thin lines, one inside the other, around flat color */
+/* Flat colors and no lines: only the ring, the time and the bars */
 
 body {
   --faint: color-mix(in srgb, var(--line) 10%, transparent);
+  /* Buttons */
+  --raised: color-mix(in srgb, var(--line) 13%, var(--ground));
 
   font-family: 'Crimson Text', serif;
-  background: var(--velvet-2);
+  background: var(--ground);
   color: var(--line);
   min-height: 100vh;
   min-height: 100dvh;
@@ -161,10 +155,9 @@ h1 {
   margin-bottom: 40px;
 }
 
-/* ----- Behind everything: velvet, the frame of the setup screen, and the dust ----- */
+/* ----- The dust ----- */
 
 .backdrop,
-.velvet,
 .dust {
   position: fixed;
   inset: 0;
@@ -176,69 +169,8 @@ h1 {
   z-index: -1;
 }
 
-.velvet {
-  /* Lit from where the dial is */
-  background: radial-gradient(120% 75% at var(--dial-x, 50%) 31%, var(--velvet-1), var(--velvet-2) 48%, var(--velvet-3) 100%);
-}
-
-.gilt {
-  position: absolute;
-  inset: 7px;
-  border: 1px solid var(--line-dim);
-  border-radius: 34px;
-  opacity: 0.9;
-}
-
-.gilt::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--line-dim);
-  border-radius: 29px;
-}
-
-/* The timer screen has a frame of its own */
-body.screen-timer .gilt {
-  display: none;
-}
-
-.gilt-corner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 34px;
-  height: 34px;
-  fill: none;
-  stroke: var(--line-dim);
-  stroke-width: 0.9;
-}
-
-.gilt-corner:nth-of-type(2) { left: auto; right: 0; transform: scaleX(-1); }
-.gilt-corner:nth-of-type(3) { top: auto; bottom: 0; transform: scaleY(-1); }
-.gilt-corner:nth-of-type(4) { inset: auto 0 0 auto; transform: scale(-1); }
-
 .dust-front {
   z-index: 10;
-  pointer-events: none;
-}
-
-/* ----- The second line, inside the first ----- */
-
-.plate,
-.dialog,
-.sessions-field,
-.dial-case {
-  border: 1px solid var(--line);
-}
-
-.plate::before,
-.dialog::before,
-.sessions-field::before,
-.dial-case::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--line);
   pointer-events: none;
 }
 
@@ -258,20 +190,16 @@ button {
   width: 100%;
   height: 50px;
   padding: 0 24px;
-  border: 1px solid var(--line);
   border-radius: 14px;
+  background: var(--raised);
   color: var(--line-bright);
   font-size: calc(24px * var(--title-size));
-  line-height: 48px;
+  line-height: 50px;
   transition: background-color 0.15s;
 }
 
-.plate::before {
-  border-radius: 9px;
-}
-
 .plate:hover {
-  background: var(--faint);
+  background: color-mix(in srgb, var(--line) 20%, var(--ground));
 }
 
 .plate:active {
@@ -290,7 +218,7 @@ button {
   margin: 44px auto 0;
   padding: 0;
   font-size: calc(29px * var(--title-size));
-  line-height: 68px;
+  line-height: 70px;
 }
 
 /* It lies on top of other things */
@@ -302,7 +230,6 @@ button {
   width: max-content;
   margin-left: -150px;
   min-width: 300px;
-  background: var(--velvet-2);
   font-size: calc(20px * var(--title-size));
 }
 
@@ -326,12 +253,9 @@ button {
 .sessions-field {
   position: relative;
   margin-bottom: 22px;
-  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--line) 35%, transparent);
   border-radius: 14px;
-}
-
-.sessions-field::before {
-  border-radius: 9px;
+  overflow: hidden;
 }
 
 .sessions-field:focus-within {
@@ -403,8 +327,6 @@ button {
 
 /* Under the input, the tiles share the full width */
 .sessions-field .session-tiles {
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 8px 8px;
   /* Keeps its place while the input is empty */
   min-height: 40px;
 }
@@ -427,9 +349,9 @@ button {
 .saved-timer-chip {
   display: inline-flex;
   max-width: 100%;
-  padding: 2px;
-  border: 1px solid var(--line);
+  padding: 3px;
   border-radius: 10px;
+  background: color-mix(in srgb, var(--line) 7%, transparent);
   cursor: pointer;
   user-select: none;
 }
@@ -473,7 +395,7 @@ input[type="checkbox"] {
   flex: none;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
   border-radius: 7px;
   cursor: pointer;
 }
@@ -541,13 +463,8 @@ input[type="checkbox"]:focus-visible {
   overflow-y: auto;
   padding: 28px 26px 30px;
   border-radius: 28px;
-  background: var(--velvet-2);
+  background: color-mix(in srgb, var(--line) 5%, var(--ground));
   box-shadow: 0 0 60px #0009;
-}
-
-.dialog::before {
-  inset: 6px;
-  border-radius: 21px;
 }
 
 .dialog .checkbox-container {
@@ -611,12 +528,11 @@ input[type="checkbox"]:focus-visible {
   display: flex;
   align-items: flex-end;
   height: 64px;
-  padding: 0 12px 8px;
-  border: 1px solid var(--line);
+  padding: 0 13px 9px;
   border-radius: 12px;
   background:
-    linear-gradient(90deg, var(--work) 58%, #0000 58% 61%, var(--rest) 61%) 12px 13px / calc(100% - 24px) 8px no-repeat,
-    var(--velvet-2);
+    linear-gradient(90deg, var(--work) 58%, #0000 58% 61%, var(--rest) 61%) 13px 14px / calc(100% - 26px) 8px no-repeat,
+    var(--ground);
   color: var(--line-bright);
   /* The longest names just fit */
   font-size: calc(19px * var(--title-size));
@@ -635,11 +551,11 @@ input[type="checkbox"]:focus-visible {
 .font-option {
   position: relative;
   height: 46px;
-  border: 1px solid var(--line);
   border-radius: 12px;
+  background: color-mix(in srgb, var(--line) 9%, transparent);
   color: var(--line-bright);
   font-size: calc(22px * var(--title-size));
-  line-height: 44px;
+  line-height: 46px;
   text-align: center;
   cursor: pointer;
 }
@@ -664,10 +580,7 @@ input[type="checkbox"]:focus-visible {
 /* ----- The window to go to a session and set its time ----- */
 
 .adjust-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  text-align: center;
   font-size: calc(28px * var(--title-size));
   line-height: 1;
 }
@@ -679,12 +592,6 @@ input[type="checkbox"]:focus-visible {
 
 [data-font="deco"] .adjust-title b {
   font-family: 'Crimson Text', serif;
-}
-
-.adjust-title svg {
-  width: 26px;
-  height: 26px;
-  fill: currentColor;
 }
 
 .adjust-time {
@@ -701,9 +608,7 @@ input[type="checkbox"]:focus-visible {
 .adjust-bar {
   position: relative;
   height: 56px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
+  padding: 5px;
 }
 
 .adjust-bar .block-channel {
@@ -740,7 +645,7 @@ input[type="checkbox"]:focus-visible {
   height: 68px;
   border-radius: 4px;
   background: var(--line-bright);
-  box-shadow: 0 0 0 3px var(--velvet-2);
+  box-shadow: 0 0 0 3px var(--ground);
 }
 
 .adjust-bar input::-moz-range-thumb {
@@ -749,7 +654,7 @@ input[type="checkbox"]:focus-visible {
   border: none;
   border-radius: 4px;
   background: var(--line-bright);
-  box-shadow: 0 0 0 3px var(--velvet-2);
+  box-shadow: 0 0 0 3px var(--ground);
 }
 
 .adjust-bar input:focus-visible {
@@ -767,14 +672,13 @@ input[type="checkbox"]:focus-visible {
 .adjust-steps .plate {
   padding: 0;
   /* Numbers, so in the font of the timer */
-  font: 600 24px/48px 'Crimson Text', serif;
+  font: 600 24px/50px 'Crimson Text', serif;
   letter-spacing: 0;
   text-indent: 0;
   -webkit-text-stroke: 0;
 }
 
-/* ----- Timer screen: one line around everything, and in it a panel for the time and one for the
-   blocks. With a long list it grows, and scrolls. ----- */
+/* ----- Timer screen: the time, and the blocks under it. With a long list it grows, and scrolls. ----- */
 
 body.screen-timer {
   align-items: stretch;
@@ -796,9 +700,7 @@ body.screen-timer .container {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 34px;
+  padding: 5px;
 }
 
 .timer-section.hidden {
@@ -811,27 +713,11 @@ body.screen-timer .container {
   flex: 1;
   min-height: 296px;
   margin-bottom: 4px;
-  /* The top has room for the crown */
-  padding: 60px 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 29px 29px 10px 10px;
+  /* The top has room for the buttons */
+  padding: 61px 15px 17px;
   display: grid;
   place-items: center;
   container-type: size;
-}
-
-/* A leaf in each corner */
-.dial-space::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--line);
-  pointer-events: none;
-  mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35'%3E%3Cg fill='none' stroke='%23000' transform='translate(0 0)'%3E%3Cpath d='M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16'/%3E%3Ccircle cx='33' cy='20' r='1.6'/%3E%3Ccircle cx='20' cy='33' r='1.6'/%3E%3C/g%3E%3C/svg%3E") left top / 32px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35'%3E%3Cg fill='none' stroke='%23000' transform='translate(35 0) scale(-1 1)'%3E%3Cpath d='M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16'/%3E%3Ccircle cx='33' cy='20' r='1.6'/%3E%3Ccircle cx='20' cy='33' r='1.6'/%3E%3C/g%3E%3C/svg%3E") right top / 32px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35'%3E%3Cg fill='none' stroke='%23000' transform='translate(0 35) scale(1 -1)'%3E%3Cpath d='M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16'/%3E%3Ccircle cx='33' cy='20' r='1.6'/%3E%3Ccircle cx='20' cy='33' r='1.6'/%3E%3C/g%3E%3C/svg%3E") left bottom / 32px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35'%3E%3Cg fill='none' stroke='%23000' transform='translate(35 35) scale(-1 -1)'%3E%3Cpath d='M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16'/%3E%3Ccircle cx='33' cy='20' r='1.6'/%3E%3Ccircle cx='20' cy='33' r='1.6'/%3E%3C/g%3E%3C/svg%3E") right bottom / 32px no-repeat;
 }
 
 /* Everything in the dial is in percents of its width, or in cqw, which is the same for text */
@@ -866,30 +752,11 @@ body.rest-mode .dial-halo {
   opacity: 0.28;
 }
 
-/* Two circles, the sessions between them, and two more around the time */
-
-.dial-case,
-.dial-case::before,
-.dial-rim,
-.dial-face {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-}
-
-.dial-case {
+/* The track of the ring: what shows where the time went */
+.dial-track {
   inset: 0;
-}
-
-.dial-case::before {
-  inset: 1.7%;
-}
-
-.dial-rim {
-  inset: 13.1%;
-}
-
-.dial-face {
-  inset: 15%;
+  border: calc(22 * var(--dot)) solid color-mix(in srgb, var(--line) 9%, transparent);
+  border-radius: 50%;
 }
 
 .dust-face {
@@ -905,10 +772,9 @@ body.rest-mode .dial-halo {
   height: 100%;
 }
 
-/* Fills the space between the circles, up to a small gap on both sides */
 .dial-arc {
   fill: none;
-  stroke-width: 33;
+  stroke-width: 22;
 }
 
 .dial-arc.work {
@@ -921,27 +787,17 @@ body.rest-mode .dial-halo {
 
 /* A gap between two sessions */
 .dial-divider {
-  stroke: var(--velvet-1);
-  stroke-width: 4;
+  stroke: var(--ground);
+  stroke-width: 4.5;
 }
 
 .dial-divider.used-up {
   display: none;
 }
 
-.dial-symbol.work {
-  fill: var(--on-work);
-}
-
-.dial-symbol.rest {
-  fill: var(--on-rest);
-}
-
-.dial-symbol.used-up {
-  fill: color-mix(in srgb, var(--line) 45%, transparent);
-}
-
 .dial-needle {
+  /* It is a bit longer than the ring is wide */
+  overflow: visible;
   fill: var(--line-bright);
   transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
@@ -975,26 +831,26 @@ body.timer-completed .dial-time {
   line-height: 1;
 }
 
-/* ----- The buttons on top ----- */
+/* ----- The buttons on top: a large dot and a small one ----- */
 
-/* The drawing is in ::before, and only that moves when it is pressed. The button itself stays where
-   it is and cuts off what sinks below its edge, --sink further down, so it disappears into the case. */
-.crown,
-.pusher {
-  --sink: 0px;
-
-  clip-path: inset(-40px -40px calc(-1 * var(--sink)));
-}
-
+/* The drawing is in ::before, and only that moves when it is pressed */
 .crown::before,
 .pusher::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  background: repeating-linear-gradient(90deg, #0000 0 calc(8 * var(--dot) - 1px), color-mix(in srgb, var(--line) 55%, transparent) calc(8 * var(--dot) - 1px) calc(8 * var(--dot))), var(--velvet-1);
-  transition: transform 0.12s;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  border-radius: 50%;
+  /* The color of the numbers and the hand, never that of a session */
+  background: color-mix(in srgb, var(--line-bright) 82%, var(--ground));
+  transition: transform 0.2s;
+}
+
+.crown:hover::before,
+.pusher:hover::before {
+  background: var(--line-bright);
 }
 
 /* A larger area to tap than the drawing itself */
@@ -1005,65 +861,63 @@ body.timer-completed .dial-time {
   inset: -22px -34px -10px;
 }
 
-/* The crown starts and pauses. It latches: pushed in while the timer runs, out when it is paused. */
+/* The large one starts and pauses. It is close to the ring while the timer runs, and stands away from
+   it when it is paused. */
 .crown {
-  --sink: calc(11 * var(--dot));
+  --size: calc(26 * var(--dot));
 
   left: 50%;
   bottom: calc(100% + 11 * var(--dot));
   width: calc(76 * var(--dot));
   height: calc(36 * var(--dot));
   margin-left: calc(-38 * var(--dot));
-  border-radius: 9px 9px 4px 4px;
+}
+
+.crown::before {
+  top: calc(8 * var(--dot));
 }
 
 .crown.pressed::before {
-  transform: translateY(calc(11 * var(--dot)));
+  transform: translateY(calc(8 * var(--dot)));
 }
 
 .crown:active::before {
-  transform: translateY(calc(14 * var(--dot)));
+  transform: translateY(calc(11 * var(--dot)));
 }
 
 .crown:disabled {
   cursor: default;
 }
 
-.crown-stem {
-  left: 50%;
-  bottom: 100%;
-  width: calc(34 * var(--dot));
-  height: calc(12 * var(--dot));
-  margin-left: calc(-17 * var(--dot));
-  border: solid var(--line);
-  border-width: 0 1px;
-}
-
-/* The small pusher next to it opens the menu. It sits on the rim, at 38 degrees. */
+/* The small one opens the menu. It is at 38 degrees. */
 .pusher {
+  --size: calc(14 * var(--dot));
   --out: calc(50cqw + 12 * var(--dot));
 
   left: calc(50% + 0.616 * var(--out) - 18 * var(--dot));
   top: calc(50% - 0.788 * var(--out) - 11 * var(--dot));
   width: calc(36 * var(--dot));
   height: calc(22 * var(--dot));
-  border-radius: 4px 4px 2px 2px;
   transform: rotate(38deg);
+}
+
+.pusher::before {
+  top: calc(3 * var(--dot));
 }
 
 .pusher::after {
   inset: -18px -18px -8px;
 }
 
-/* This one disappears completely */
 .pusher:active::before {
-  transform: translateY(calc(100% + 3px));
+  transform: translateY(calc(4 * var(--dot)));
 }
 
 .crown:focus-visible,
 .pusher:focus-visible {
   outline: 2px solid var(--line-bright);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ----- The blocks, stacked tightly ----- */
@@ -1071,35 +925,22 @@ body.timer-completed .dial-time {
 .timer-blocks {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 10px 10px 29px 29px;
+  gap: 3px;
+  padding: 4px;
 
   /* All work blocks are equally high, and so are all rest blocks. In a long timer they get lower, so
      that everything fits on the screen: --reserved is everything but the blocks. */
   --reserved: 390px;
   --lowest: 34px;
   --highest: 48px;
-  --block: clamp(var(--lowest), (100dvh - var(--reserved) - (var(--work-count) + var(--rest-count) - 1) * 2px) / (var(--work-count) + 0.607 * var(--rest-count)), var(--highest));
+  --block: clamp(var(--lowest), (100dvh - var(--reserved) - (var(--work-count) + var(--rest-count) - 1) * 3px) / (var(--work-count) + 0.607 * var(--rest-count)), var(--highest));
 }
 
 .timer-block {
-  border-radius: 2px;
+  border-radius: 5px;
   transition: opacity 0.6s;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* The first and the last one follow the corners of the frame */
-.timer-block:first-child {
-  border-top-left-radius: 7px;
-  border-top-right-radius: 7px;
-}
-
-.timer-block:last-child {
-  border-bottom-left-radius: 26px;
-  border-bottom-right-radius: 26px;
 }
 
 .timer-block:hover {
@@ -1137,8 +978,7 @@ body.timer-completed .dial-time {
   content: '';
   position: absolute;
   top: 50%;
-  left: 10px;
-  /* Small enough to end before the symbol */
+  left: 23px;
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
@@ -1202,21 +1042,13 @@ body.running .timer-block.active .block-fill::before {
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding: 0 20px;
+  /* On the left there is room for the light */
+  padding: 0 24px 0 44px;
 }
 
 .block-label {
-  display: flex;
-  align-items: center;
-  gap: 11px;
   font-size: calc(var(--block) * 0.44 * var(--title-size));
   line-height: 1;
-}
-
-.block-label svg {
-  width: calc(var(--block) * 0.42);
-  height: calc(var(--block) * 0.42);
-  fill: currentColor;
 }
 
 .block-time {
@@ -1225,10 +1057,9 @@ body.running .timer-block.active .block-fill::before {
   font-variant-numeric: tabular-nums;
 }
 
-/* ----- Compact mode: no dial. The panel itself is the window: the number stands in it, and the
-   buttons stand on top of the frame. ----- */
+/* ----- Compact mode: no dial, only the number with the buttons above it ----- */
 
-/* From the panel to the outer line */
+/* From the number's panel to the buttons */
 body.compact {
   --above: 6px;
 }
@@ -1239,7 +1070,7 @@ body.compact.screen-timer {
 
 body.compact .dial-space {
   min-height: 190px;
-  padding: 0;
+  padding: 1px;
 }
 
 body.compact .dial {
@@ -1249,7 +1080,7 @@ body.compact .dial {
   --dot: calc(100cqw / 335);
 }
 
-body.compact :is(.dial-case, .dial-rim, .dial-face, #dialRing, #dialNeedle) {
+body.compact :is(.dial-track, #dialRing, #dialNeedle) {
   display: none;
 }
 
@@ -1284,11 +1115,8 @@ body.compact .crown {
   bottom: calc(100% + var(--above) + 11 * var(--dot));
 }
 
-body.compact :is(.crown-stem, .pusher) {
-  bottom: calc(100% + var(--above));
-}
-
 body.compact .pusher {
+  bottom: calc(100% + var(--above));
   left: auto;
   right: calc(26 * var(--dot));
   top: auto;
@@ -1342,10 +1170,6 @@ body.compact.timer-completed .dial-time {
 
 /* ----- Phones held sideways: the panels are next to each other ----- */
 @media (orientation: landscape) and (max-height: 500px) {
-  .velvet {
-    --dial-x: 27%;
-  }
-
   body.screen-timer .container {
     max-width: 800px;
   }
@@ -1364,21 +1188,10 @@ body.compact.timer-completed .dial-time {
     height: calc(100dvh - 24px);
     min-height: 0;
     margin: 0 4px 0 0;
-    border-radius: 29px 10px 10px 29px;
   }
 
   .timer-blocks {
     --reserved: 34px;
-    border-radius: 10px 29px 29px 10px;
-  }
-
-  .timer-block:first-child {
-    border-top-right-radius: 26px;
-  }
-
-  .timer-block:last-child {
-    border-bottom-left-radius: 2px;
-    border-bottom-right-radius: 2px;
   }
 
   /* Don't cut off the buttons */
@@ -1472,7 +1285,7 @@ body.compact.timer-completed .dial-time {
   }
 
   .house-option {
-    padding-left: 7px;
-    padding-right: 7px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 }

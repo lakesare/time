@@ -4,12 +4,9 @@ import { state } from './state.js';
 import { dialRing, dialNeedle, dialLabel } from './dom.js';
 
 const CENTER = 179.5;
-// The middle of the ring, between the circles around it. Its width is in style.css.
-const RING_RADIUS = 152;
+// The middle of the ring. Its width, 22, is in style.css.
+const RING_RADIUS = 168;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
-// Arcs shorter than this have no room for their symbol
-const MIN_SYMBOL_DEGREES = 10;
-const SYMBOL_SIZE = 25;
 
 let arcs = [];
 
@@ -38,16 +35,11 @@ export function buildDial() {
 
   const sessions = arcs.map(arc => circle(RING_RADIUS, `class="dial-arc ${arc.rest ? 'rest' : 'work'}"`)).join('');
   const dividers = arcs.map(arc =>
-    `<path class="dial-divider" d="M${point(RING_RADIUS - 18, arc.from)}L${point(RING_RADIUS + 18, arc.from)}"/>`).join('');
-  const symbols = arcs.map(arc => {
-    const [x, y] = point(RING_RADIUS, (arc.from + arc.to) / 2).split(' ').map(Number);
-    const hidden = arc.to - arc.from < MIN_SYMBOL_DEGREES ? 'visibility="hidden"' : '';
-    return `<use class="dial-symbol ${arc.rest ? 'rest' : 'work'}" href="#${arc.rest ? 'symbolRest' : 'symbolWork'}" x="${x - SYMBOL_SIZE / 2}" y="${y - SYMBOL_SIZE / 2}" width="${SYMBOL_SIZE}" height="${SYMBOL_SIZE}" ${hidden}/>`;
-  }).join('');
+    `<path class="dial-divider" d="M${point(RING_RADIUS - 11.5, arc.from)}L${point(RING_RADIUS + 11.5, arc.from)}"/>`).join('');
 
   dialRing.innerHTML = `
     <g transform="rotate(-90 ${CENTER} ${CENTER})">${sessions}</g>
-    ${dividers}${symbols}
+    ${dividers}
   `;
 }
 
@@ -70,9 +62,6 @@ export function updateDial() {
   });
   dialRing.querySelectorAll('.dial-divider').forEach((el, i) => {
     el.classList.toggle('used-up', now > arcs[i].from);
-  });
-  dialRing.querySelectorAll('.dial-symbol').forEach((el, i) => {
-    el.classList.toggle('used-up', now > (arcs[i].from + arcs[i].to) / 2);
   });
 
   const current = state.blocks[state.currentBlockIndex];

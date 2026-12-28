@@ -1,7 +1,7 @@
 // The window that opens when a block is tapped: go to that session, and set how much of it is left
 import { state } from './state.js';
 import {
-  adjustOverlay, adjustSymbol, adjustTitle, adjustTime, adjustBar, adjustSlider,
+  adjustOverlay, adjustTitle, adjustTime, adjustBar, adjustSlider,
   adjustSteps, adjustConfirmBtn, adjustCancelBtn, timerBlocks,
 } from './dom.js';
 import { formatTime, goToSession } from './timer.js';
@@ -43,7 +43,6 @@ function open(index) {
 
   adjustBar.classList.toggle('rest', isRest);
   adjustBar.classList.toggle('work', !isRest);
-  adjustSymbol.setAttribute('href', isRest ? '#symbolRest' : '#symbolWork');
   adjustTitle.innerHTML = `${isRest ? 'Rest' : 'Work'}, <b>${index + 1}</b> of <b>${state.blocks.length}</b>`;
   adjustConfirmBtn.textContent = isCurrent ? 'Set time' : 'Go here';
   render();
