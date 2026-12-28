@@ -34,8 +34,8 @@ export const copyLinkBtn = $('copyLinkBtn');
 export const sessionsInput = $('sessionsInput');
 export const sessionsInputTiles = $('sessionsInputTiles');
 export const startWithRestCheckbox = $('startWithRestCheckbox');
-export const compactCheckbox = $('compactCheckbox');
-export const houseOptions = document.querySelectorAll('input[name="house"]');
+export const viewOptions = document.querySelectorAll('input[name="view"]');
+export const themeOptions = document.querySelectorAll('input[name="theme"]');
 export const fontOptions = document.querySelectorAll('input[name="font"]');
 
 export const savedTimersSection = $('savedTimersSection');

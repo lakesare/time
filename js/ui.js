@@ -1,11 +1,11 @@
-// Menu, house theme, font and the saved timers list
+// Menu, theme, font and the saved timers list
 import { state } from './state.js';
 import {
-  menuOverlay, compactCheckbox,
+  menuOverlay,
   sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadHouse, saveHouse, getHouse, loadFont, saveFont, getFont, loadCompact, saveCompact, loadTimerConfig,
+  loadTheme, saveTheme, getTheme, loadFont, saveFont, getFont, loadView, saveView, isCompact, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
 import { parseDurations, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
@@ -21,13 +21,18 @@ export function closeMenu() {
   menuOverlay.classList.remove('visible');
 }
 
-// ----- House theme -----
+// ----- Theme -----
 
-export function applyHouse() {
-  document.documentElement.dataset.house = getHouse();
+export function applyTheme() {
+  document.documentElement.dataset.theme = getTheme();
   colorDust();
   updateThemeColor();
-  saveHouse();
+}
+
+// Only a chosen theme is stored, so that the default can change
+export function chooseTheme() {
+  applyTheme();
+  saveTheme();
 }
 
 // ----- Font of the titles, labels and buttons -----
@@ -39,10 +44,10 @@ export function applyFont() {
 
 // ----- Compact mode: a low window with the number instead of the dial -----
 
-export function applyCompact() {
-  document.body.classList.toggle('compact', compactCheckbox.checked);
+export function applyView() {
+  document.body.classList.toggle('compact', isCompact());
   updateDust();
-  saveCompact();
+  saveView();
 }
 
 // ----- Setup screen -----
@@ -157,11 +162,11 @@ export function copyTimerLink(copyLinkBtn) {
 // ----- Initial load -----
 
 export function loadSettings() {
-  loadHouse();
+  loadTheme();
   loadTimerConfig();
-  applyHouse();
+  applyTheme();
   loadFont();
   applyFont();
-  loadCompact();
-  applyCompact();
+  loadView();
+  applyView();
 }

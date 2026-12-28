@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#34100f">
+  <meta name="theme-color" content="#1f1d1a">
   <meta name="description" content="A simple and elegant pomodoro timer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,61 +30,71 @@
     <!-- Menu -->
     <div class="menu-overlay" id="menuOverlay">
       <div class="dialog">
+        <!-- An action, so it is away from the settings -->
+        <button class="stop-button" id="stopTimerBtn">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="1.5"/></svg>
+          Stop this timer
+        </button>
         <button class="close-cross" id="closeMenuBtn" aria-label="Close">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg>
         </button>
 
         <fieldset class="picker">
           <legend>Theme</legend>
-          <div class="house-options">
-            <label class="house-option" data-house="gryffindor">
-              <input type="radio" name="house" value="gryffindor" checked>Gryffindor
+          <div class="theme-options">
+            <label class="theme-option" data-theme="stone">
+              <input type="radio" name="theme" value="stone" checked>Stone
             </label>
-            <label class="house-option" data-house="slytherin">
-              <input type="radio" name="house" value="slytherin">Slytherin
+            <label class="theme-option" data-theme="slate">
+              <input type="radio" name="theme" value="slate">Slate
             </label>
-            <label class="house-option" data-house="ravenclaw">
-              <input type="radio" name="house" value="ravenclaw">Ravenclaw
+            <label class="theme-option" data-theme="mist">
+              <input type="radio" name="theme" value="mist">Mist
             </label>
-            <label class="house-option" data-house="hufflepuff">
-              <input type="radio" name="house" value="hufflepuff">Hufflepuff
+            <label class="theme-option" data-theme="dusk">
+              <input type="radio" name="theme" value="dusk">Dusk
             </label>
-            <label class="house-option" data-house="slate">
-              <input type="radio" name="house" value="slate">Slate
+            <label class="theme-option" data-theme="red">
+              <input type="radio" name="theme" value="red">Red
             </label>
-            <label class="house-option" data-house="stone">
-              <input type="radio" name="house" value="stone">Stone
+            <label class="theme-option" data-theme="green">
+              <input type="radio" name="theme" value="green">Green
             </label>
-            <label class="house-option" data-house="mist">
-              <input type="radio" name="house" value="mist">Mist
+            <label class="theme-option" data-theme="blue">
+              <input type="radio" name="theme" value="blue">Blue
             </label>
-            <label class="house-option" data-house="dusk">
-              <input type="radio" name="house" value="dusk">Dusk
+            <label class="theme-option" data-theme="yellow">
+              <input type="radio" name="theme" value="yellow">Yellow
             </label>
           </div>
         </fieldset>
 
         <fieldset class="picker">
           <legend>Font</legend>
-          <div class="font-options">
-            <label class="font-option" data-font="book">
+          <div class="choices">
+            <label class="choice" data-font="book">
               <input type="radio" name="font" value="book">Book
             </label>
-            <label class="font-option" data-font="watch">
+            <label class="choice" data-font="watch">
               <input type="radio" name="font" value="watch" checked>Watch
             </label>
-            <label class="font-option" data-font="deco">
+            <label class="choice" data-font="deco">
               <input type="radio" name="font" value="deco">Deco
             </label>
           </div>
         </fieldset>
 
-        <div class="checkbox-container">
-          <input type="checkbox" id="compactCheckbox">
-          <label for="compactCheckbox">Compact, no dial</label>
-        </div>
-
-        <button class="plate" id="stopTimerBtn">Stop this timer</button>
+        <fieldset class="picker">
+          <legend>View</legend>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="view" value="circle" checked>Circle
+            </label>
+            <label class="choice">
+              <input type="radio" name="view" value="compact">Compact
+            </label>
+          </div>
+        </fieldset>
       </div>
     </div>
 

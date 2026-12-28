@@ -2,13 +2,13 @@
 import { state } from './state.js';
 import {
   applySettingsBtn, startStopBtn, menuBtn,
-  stopTimerBtn, closeMenuBtn, copyLinkBtn, menuOverlay, houseOptions, fontOptions, compactCheckbox,
+  stopTimerBtn, closeMenuBtn, copyLinkBtn, menuOverlay, themeOptions, fontOptions, viewOptions,
   sessionsInput, startWithRestCheckbox,
 } from './dom.js';
 import { saveTimerConfig, saveTimerProgress } from './storage.js';
 import { startNewTimer, startTimer, stopTimer, restoreTimerProgress } from './timer.js';
 import {
-  openMenu, closeMenu, applyHouse, applyFont, applyCompact, goToSetup,
+  openMenu, closeMenu, chooseTheme, applyFont, applyView, goToSetup,
   saveToTimersList, renderSavedTimers, renderInputTiles, copyTimerLink, loadSettings,
 } from './ui.js';
 import { setupAdjust } from './adjust.js';
@@ -38,9 +38,9 @@ setupAdjust();
 menuBtn.addEventListener('click', openMenu);
 stopTimerBtn.addEventListener('click', goToSetup);
 closeMenuBtn.addEventListener('click', closeMenu);
-houseOptions.forEach(option => option.addEventListener('change', applyHouse));
+themeOptions.forEach(option => option.addEventListener('change', chooseTheme));
 fontOptions.forEach(option => option.addEventListener('change', applyFont));
-compactCheckbox.addEventListener('change', applyCompact);
+viewOptions.forEach(option => option.addEventListener('change', applyView));
 
 // Close menu when clicking outside
 menuOverlay.addEventListener('click', (e) => {

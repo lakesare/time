@@ -1,24 +1,34 @@
 // Everything that reads or writes localStorage
 import { state } from './state.js';
 import {
-  sessionsInput, startWithRestCheckbox, houseOptions, fontOptions, compactCheckbox,
+  sessionsInput, startWithRestCheckbox, themeOptions, fontOptions, viewOptions,
 } from './dom.js';
 
-// ----- House theme -----
+// ----- Theme -----
 
-export function getHouse() {
-  return Array.from(houseOptions).find(option => option.checked).value;
+export function getTheme() {
+  return Array.from(themeOptions).find(option => option.checked).value;
 }
 
-export function loadHouse() {
+// What the colorful themes were called before
+const OLD_NAMES = { slytherin: 'green', ravenclaw: 'blue', hufflepuff: 'yellow' };
+
+export function loadTheme() {
+  // 'gryffindor' is not carried over: it was the default, and was stored without being chosen
   const house = localStorage.getItem('house');
-  houseOptions.forEach(option => {
-    if (option.value === house) option.checked = true;
+  if (house && house !== 'gryffindor') {
+    localStorage.setItem('theme', OLD_NAMES[house] || house);
+  }
+  localStorage.removeItem('house');
+
+  const theme = localStorage.getItem('theme');
+  themeOptions.forEach(option => {
+    if (option.value === theme) option.checked = true;
   });
 }
 
-export function saveHouse() {
-  localStorage.setItem('house', getHouse());
+export function saveTheme() {
+  localStorage.setItem('theme', getTheme());
 }
 
 // ----- Font -----
@@ -38,14 +48,21 @@ export function saveFont() {
   localStorage.setItem('font', getFont());
 }
 
-// ----- Compact mode -----
+// ----- View: the circle or compact -----
 
-export function loadCompact() {
-  compactCheckbox.checked = localStorage.getItem('compact') === 'true';
+export function isCompact() {
+  return Array.from(viewOptions).find(option => option.checked).value === 'compact';
 }
 
-export function saveCompact() {
-  localStorage.setItem('compact', compactCheckbox.checked);
+export function loadView() {
+  const compact = localStorage.getItem('compact') === 'true';
+  viewOptions.forEach(option => {
+    option.checked = (option.value === 'compact') === compact;
+  });
+}
+
+export function saveView() {
+  localStorage.setItem('compact', isCompact());
 }
 
 // ----- Last timer configuration -----

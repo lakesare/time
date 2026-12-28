@@ -7,11 +7,11 @@ const DIAL_WIDTH = 359;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// One glowing mote, drawn once per house and stamped for every particle
+// One glowing mote, drawn once per theme and stamped for every particle
 const mote = document.createElement('canvas');
 mote.width = mote.height = 64;
 
-// Redraws the mote in the colors of the current house
+// Redraws the mote in the colors of the current theme
 export function colorDust() {
   const styles = getComputedStyle(document.documentElement);
   const color = (name) => styles.getPropertyValue(`--dust-${name}`).trim();
