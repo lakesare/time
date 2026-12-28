@@ -1,4 +1,5 @@
-/* ----- Themes: four calm ones, and four colorful ones ----- */
+/* ----- Themes: four calm ones, and four colorful ones. Those have a single strong color, and a quiet
+   neutral next to it. ----- */
 
 /* --ground is behind everything. --line is for everything that is drawn or written.
    --dust-* also color the glow behind the dial, and are read by dust.js. */
@@ -64,18 +65,18 @@
 }
 
 [data-theme="red"] {
-  --work: #8a1f24;
-  --on-work: #f8e3bd;
-  --rest: #e0a02f;
-  --on-rest: #331f08;
-  --line-dim: #c6a254;
-  --line: #dfc075;
-  --line-bright: #f7e2ab;
-  --ground: #34100f;
-  --dust-core: #fffbe6;
-  --dust-light: #ffe08a;
-  --dust-mid: #f5b545;
-  --dust-deep: #e8982a;
+  --work: #96352f;
+  --on-work: #f6e8dc;
+  --rest: #54443d;
+  --on-rest: #ecdccb;
+  --line-dim: #a58d7c;
+  --line: #c9b29f;
+  --line-bright: #efe0cf;
+  --ground: #211614;
+  --dust-core: #fff9f0;
+  --dust-light: #f0dac2;
+  --dust-mid: #c7a182;
+  --dust-deep: #987153;
 }
 
 [data-theme="green"] {
@@ -94,18 +95,18 @@
 }
 
 [data-theme="blue"] {
-  --work: #2a4864;
-  --on-work: #ece8dc;
-  --rest: #c08a58;
-  --on-rest: #2a1608;
-  --line-dim: #ca905e;
-  --line: #e4ad7c;
-  --line-bright: #fad1ab;
-  --ground: #111a2b;
-  --dust-core: #fff6ea;
-  --dust-light: #ffd29a;
-  --dust-mid: #eb9f5a;
-  --dust-deep: #c9743a;
+  --work: #36566f;
+  --on-work: #e8edf0;
+  --rest: #a5abad;
+  --on-rest: #161b20;
+  --line-dim: #8896a1;
+  --line: #adbac4;
+  --line-bright: #dde5ea;
+  --ground: #151c25;
+  --dust-core: #f8fcff;
+  --dust-light: #d2e1ec;
+  --dust-mid: #93abbd;
+  --dust-deep: #667f93;
 }
 
 [data-theme="yellow"] {
@@ -286,10 +287,11 @@ button {
 .sound-blocked-button {
   position: fixed;
   top: 16px;
-  left: 50%;
+  left: 0;
+  right: 0;
   z-index: 1500;
   width: max-content;
-  margin-left: -150px;
+  margin: 0 auto;
   min-width: 300px;
   font-size: calc(20px * var(--title-size));
 }
