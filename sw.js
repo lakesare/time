@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-v34';
+const CACHE_NAME = 'pomodoro-v35';
 const urlsToCache = [
   '/time/',
   '/time/index.html',
@@ -20,7 +20,7 @@ const urlsToCache = [
   '/time/icon-512.png',
 ];
 // Nice to have offline, but not worth failing the whole install over
-const FONT_URL = 'https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=IM+Fell+English+SC&display=swap';
+const FONT_URL = 'https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Italiana&family=Jost:wght@500&display=swap';
 
 // Install event - cache all resources
 self.addEventListener('install', event => {

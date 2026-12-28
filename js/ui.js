@@ -1,11 +1,11 @@
-// Menu, house theme and the saved timers list
+// Menu, house theme, font and the saved timers list
 import { state } from './state.js';
 import {
   menuOverlay, compactCheckbox,
   sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadHouse, saveHouse, getHouse, loadCompact, saveCompact, loadTimerConfig,
+  loadHouse, saveHouse, getHouse, loadFont, saveFont, getFont, loadCompact, saveCompact, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
 import { parseDurations, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
@@ -28,6 +28,13 @@ export function applyHouse() {
   colorDust();
   updateThemeColor();
   saveHouse();
+}
+
+// ----- Font of the titles, labels and buttons -----
+
+export function applyFont() {
+  document.documentElement.dataset.font = getFont();
+  saveFont();
 }
 
 // ----- Compact mode: a low window with the number instead of the dial -----
@@ -153,6 +160,8 @@ export function loadSettings() {
   loadHouse();
   loadTimerConfig();
   applyHouse();
+  loadFont();
+  applyFont();
   loadCompact();
   applyCompact();
 }

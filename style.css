@@ -71,6 +71,36 @@
   --dust-deep: #e0a51a;
 }
 
+/* ----- Fonts ----- */
+
+/* The numbers are always in Crimson Text. This is for the words: the titles, labels and buttons.
+   Capitals look larger than small letters, so --title-size evens the fonts out. */
+:root,
+[data-font="watch"] {
+  --title-font: 500 1em 'Jost', sans-serif;
+  --title-size: 0.66;
+  --title-space: 0.2em;
+  --title-case: uppercase;
+  --title-stroke: 0;
+}
+
+[data-font="book"] {
+  --title-font: italic 400 1em 'Crimson Text', serif;
+  --title-size: 1.06;
+  --title-space: 0;
+  --title-case: none;
+  --title-stroke: 0;
+}
+
+[data-font="deco"] {
+  --title-font: 400 1em 'Italiana', serif;
+  --title-size: 0.84;
+  --title-space: 0.12em;
+  --title-case: uppercase;
+  /* Its lines are too thin to read from afar */
+  --title-stroke: 0.45px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -99,9 +129,35 @@ body {
   width: 100%;
 }
 
+h1,
+.plate,
+.setup-label,
+.checkbox-container label,
+.picker legend,
+.house-option,
+.font-option,
+.adjust-title,
+.dial-label,
+.block-label {
+  font: var(--title-font);
+  letter-spacing: var(--title-space);
+  text-transform: var(--title-case);
+  -webkit-text-stroke: var(--title-stroke) currentColor;
+}
+
+/* The space after the last letter would push these off center */
+h1,
+.plate,
+.picker legend,
+.font-option,
+.dial-label {
+  text-indent: var(--title-space);
+}
+
 h1 {
   text-align: center;
-  font: 58px/1 'IM Fell English SC', serif;
+  font-size: calc(58px * var(--title-size));
+  line-height: 1;
   margin-bottom: 40px;
 }
 
@@ -205,8 +261,8 @@ button {
   border: 1px solid var(--line);
   border-radius: 14px;
   color: var(--line-bright);
-  font: 24px/48px 'IM Fell English SC', serif;
-  letter-spacing: 0.5px;
+  font-size: calc(24px * var(--title-size));
+  line-height: 48px;
   transition: background-color 0.15s;
 }
 
@@ -233,9 +289,8 @@ button {
   height: 70px;
   margin: 44px auto 0;
   padding: 0;
-  font-size: 29px;
+  font-size: calc(29px * var(--title-size));
   line-height: 68px;
-  letter-spacing: 1px;
 }
 
 /* It lies on top of other things */
@@ -248,7 +303,7 @@ button {
   margin-left: -150px;
   min-width: 300px;
   background: var(--velvet-2);
-  font-size: 20px;
+  font-size: calc(20px * var(--title-size));
 }
 
 .sound-blocked-button[hidden] {
@@ -263,7 +318,8 @@ button {
 
 .setup-label {
   display: block;
-  font: 22px/1.2 'IM Fell English SC', serif;
+  font-size: calc(22px * var(--title-size));
+  line-height: 1.2;
   margin-bottom: 9px;
 }
 
@@ -407,7 +463,8 @@ button {
 }
 
 .checkbox-container label {
-  font: 22px/1.2 'IM Fell English SC', serif;
+  font-size: calc(22px * var(--title-size));
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -529,16 +586,17 @@ input[type="checkbox"]:focus-visible {
   outline-offset: -8px;
 }
 
-.house-picker {
+.picker {
   border: none;
   margin-bottom: 6px;
 }
 
-.house-picker legend {
+.picker legend {
   width: 100%;
   margin-bottom: 14px;
   text-align: center;
-  font: 32px/1 'IM Fell English SC', serif;
+  font-size: calc(32px * var(--title-size));
+  line-height: 1;
 }
 
 .house-options {
@@ -560,23 +618,45 @@ input[type="checkbox"]:focus-visible {
     linear-gradient(90deg, var(--work) 58%, #0000 58% 61%, var(--rest) 61%) 12px 13px / calc(100% - 24px) 8px no-repeat,
     var(--velvet-2);
   color: var(--line-bright);
-  font: 20px/1 'IM Fell English SC', serif;
+  /* The longest names just fit */
+  font-size: calc(19px * var(--title-size));
+  line-height: 1;
+  letter-spacing: calc(var(--title-space) / 2);
   cursor: pointer;
 }
 
-.house-option input {
+/* Each option is written in its own font */
+.font-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.font-option {
+  position: relative;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--line-bright);
+  font-size: calc(22px * var(--title-size));
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.picker input {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.house-option:has(:checked) {
+.picker label:has(:checked) {
   outline: 1px solid var(--line-bright);
   outline-offset: 3px;
 }
 
-.house-option:has(:focus-visible) {
+.picker label:has(:focus-visible) {
   outline: 2px dashed var(--line-bright);
   outline-offset: 3px;
 }
@@ -588,7 +668,17 @@ input[type="checkbox"]:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font: 28px/1 'IM Fell English SC', serif;
+  font-size: calc(28px * var(--title-size));
+  line-height: 1;
+}
+
+/* The digits of the Deco font are uneven */
+.adjust-title b {
+  font-weight: inherit;
+}
+
+[data-font="deco"] .adjust-title b {
+  font-family: 'Crimson Text', serif;
 }
 
 .adjust-title svg {
@@ -676,9 +766,11 @@ input[type="checkbox"]:focus-visible {
 
 .adjust-steps .plate {
   padding: 0;
-  /* This font's digits are uneven, so take the ones of the timer */
-  font-family: 'Crimson Text', serif;
-  font-weight: 600;
+  /* Numbers, so in the font of the timer */
+  font: 600 24px/48px 'Crimson Text', serif;
+  letter-spacing: 0;
+  text-indent: 0;
+  -webkit-text-stroke: 0;
 }
 
 /* ----- Timer screen: one line around everything, and in it a panel for the time and one for the
@@ -879,7 +971,8 @@ body.timer-completed .dial-time {
 .dial-label {
   inset: 64.5% 0 auto;
   text-align: center;
-  font: 6.7cqw/1 'IM Fell English SC', serif;
+  font-size: calc(6.7cqw * var(--title-size));
+  line-height: 1;
 }
 
 /* ----- The buttons on top ----- */
@@ -1116,19 +1209,14 @@ body.running .timer-block.active .block-fill::before {
   display: flex;
   align-items: center;
   gap: 11px;
-  font: calc(var(--block) * 0.44)/1 'IM Fell English SC', serif;
+  font-size: calc(var(--block) * 0.44 * var(--title-size));
+  line-height: 1;
 }
 
 .block-label svg {
-  width: 0.95em;
-  height: 0.95em;
+  width: calc(var(--block) * 0.42);
+  height: calc(var(--block) * 0.42);
   fill: currentColor;
-}
-
-.block-label span {
-  /* The font sits high in its line */
-  position: relative;
-  top: 2px;
 }
 
 .block-time {
@@ -1189,7 +1277,7 @@ body.compact .dial-time.long {
 
 body.compact .dial-label {
   inset: calc(50% + 14cqw) 0 auto;
-  font-size: 7.4cqw;
+  font-size: calc(7.4cqw * var(--title-size));
 }
 
 body.compact .crown {
@@ -1237,7 +1325,7 @@ body.compact .pusher {
 
   body.compact .dial-label {
     inset: auto 0 7px;
-    font-size: 18px;
+    font-size: calc(18px * var(--title-size));
   }
 
   body.compact .timer-blocks {
@@ -1340,7 +1428,7 @@ body.compact.timer-completed .dial-time {
   }
 
   h1 {
-    font-size: 48px;
+    font-size: calc(48px * var(--title-size));
     margin-bottom: 34px;
   }
 
@@ -1373,5 +1461,18 @@ body.compact.timer-completed .dial-time {
 
   .setup-panel .plate.large {
     margin-top: auto;
+  }
+}
+
+/* ----- Small phones: a little more room for the names in the menu ----- */
+@media (max-width: 350px) {
+  .dialog {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .house-option {
+    padding-left: 7px;
+    padding-right: 7px;
   }
 }

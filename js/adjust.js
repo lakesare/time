@@ -44,7 +44,7 @@ function open(index) {
   adjustBar.classList.toggle('rest', isRest);
   adjustBar.classList.toggle('work', !isRest);
   adjustSymbol.setAttribute('href', isRest ? '#symbolRest' : '#symbolWork');
-  adjustTitle.textContent = `${isRest ? 'Rest' : 'Work'}, ${index + 1} of ${state.blocks.length}`;
+  adjustTitle.innerHTML = `${isRest ? 'Rest' : 'Work'}, <b>${index + 1}</b> of <b>${state.blocks.length}</b>`;
   adjustConfirmBtn.textContent = isCurrent ? 'Set time' : 'Go here';
   render();
   adjustOverlay.classList.add('visible');

@@ -13,7 +13,7 @@
   <link rel="manifest" href="/time/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/time/icon-192.png">
   <link rel="apple-touch-icon" href="/time/icon-512.png">
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Italiana&family=Jost:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -47,7 +47,7 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg>
         </button>
 
-        <fieldset class="house-picker">
+        <fieldset class="picker">
           <legend>House</legend>
           <div class="house-options">
             <label class="house-option" data-house="gryffindor">
@@ -61,6 +61,21 @@
             </label>
             <label class="house-option" data-house="hufflepuff">
               <input type="radio" name="house" value="hufflepuff">Hufflepuff
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="picker">
+          <legend>Font</legend>
+          <div class="font-options">
+            <label class="font-option" data-font="book">
+              <input type="radio" name="font" value="book">Book
+            </label>
+            <label class="font-option" data-font="watch">
+              <input type="radio" name="font" value="watch" checked>Watch
+            </label>
+            <label class="font-option" data-font="deco">
+              <input type="radio" name="font" value="deco">Deco
             </label>
           </div>
         </fieldset>

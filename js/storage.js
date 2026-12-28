@@ -1,7 +1,7 @@
 // Everything that reads or writes localStorage
 import { state } from './state.js';
 import {
-  sessionsInput, startWithRestCheckbox, houseOptions, compactCheckbox,
+  sessionsInput, startWithRestCheckbox, houseOptions, fontOptions, compactCheckbox,
 } from './dom.js';
 
 // ----- House theme -----
@@ -19,6 +19,23 @@ export function loadHouse() {
 
 export function saveHouse() {
   localStorage.setItem('house', getHouse());
+}
+
+// ----- Font -----
+
+export function getFont() {
+  return Array.from(fontOptions).find(option => option.checked).value;
+}
+
+export function loadFont() {
+  const font = localStorage.getItem('font');
+  fontOptions.forEach(option => {
+    if (option.value === font) option.checked = true;
+  });
+}
+
+export function saveFont() {
+  localStorage.setItem('font', getFont());
 }
 
 // ----- Compact mode -----
