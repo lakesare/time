@@ -18,9 +18,9 @@ import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
 // ----- Timer controls -----
 
 applySettingsBtn.addEventListener('click', () => {
-  saveTimerConfig();
-  saveToTimersList();
   if (startNewTimer()) {
+    saveTimerConfig();
+    saveToTimersList();
     applyDisplaySettings();
   }
 });

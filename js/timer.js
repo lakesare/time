@@ -17,7 +17,7 @@ export function formatTime(seconds) {
 // ----- Building blocks -----
 
 // Parses the sessions input ("50 10 20s 5sec") into seconds. Minutes by default.
-function parseDurations(input) {
+export function parseDurations(input) {
   return input.trim().split(/\s+/).map(token => {
     if (token.endsWith('sec')) {
       const num = parseInt(token.slice(0, -3));

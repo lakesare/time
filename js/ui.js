@@ -9,7 +9,7 @@ import {
   loadDisplaySettings, saveDisplaySettings, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
-import { regenerateBlocksWithSettings, showSetupScreen } from './timer.js';
+import { parseDurations, regenerateBlocksWithSettings, showSetupScreen } from './timer.js';
 
 // ----- Menu -----
 
@@ -78,6 +78,25 @@ export function saveToTimersList() {
   }
 }
 
+// A saved timer as a row of tiles, one per session. Work and rest differ by color, and widths are
+// proportional to the durations, on the same scale for all timers so that they can be compared.
+function createSessionTiles(timer) {
+  const tiles = document.createElement('div');
+  tiles.className = 'session-tiles';
+
+  parseDurations(timer.sessions).forEach((seconds, index) => {
+    const isRest = (index % 2 === 0) === timer.startWithRest;
+    const tile = document.createElement('span');
+    tile.className = `session-tile ${isRest ? 'rest' : 'work'}`;
+    tile.style.setProperty('--minutes', seconds / 60);
+    tile.textContent = seconds % 60 === 0 ? seconds / 60 : `${seconds}s`;
+    tile.title = isRest ? 'Rest' : 'Work';
+    tiles.appendChild(tile);
+  });
+
+  return tiles;
+}
+
 export function renderSavedTimers() {
   const savedTimers = getSavedTimers();
 
@@ -94,9 +113,6 @@ export function renderSavedTimers() {
     chip.className = 'saved-timer-chip';
     chip.style.cursor = 'pointer';
 
-    const label = document.createElement('span');
-    label.textContent = timer.sessions + (timer.startWithRest ? ' (rest first)' : '');
-
     const deleteBtn = document.createElement('span');
     deleteBtn.className = 'saved-timer-delete';
     deleteBtn.textContent = '×';
@@ -111,7 +127,7 @@ export function renderSavedTimers() {
 
     deleteBtn.addEventListener('click', () => deleteSavedTimer(index));
 
-    chip.appendChild(label);
+    chip.appendChild(createSessionTiles(timer));
     chip.appendChild(deleteBtn);
     savedTimersList.appendChild(chip);
   });
