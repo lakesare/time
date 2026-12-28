@@ -1,6 +1,6 @@
 // Golden Dust that circles the dial during rest. It only animates while it can be seen.
 import { state } from './state.js';
-import { dial, dustBack, dustFront, dustFace } from './dom.js';
+import { dial, dustBack, dustFront } from './dom.js';
 
 // All sizes below are for a dial of this width, and scale with the real one
 const DIAL_WIDTH = 359;
@@ -43,7 +43,6 @@ function createParticles(count, spread) {
 
 const behind = createParticles(900, 1.5);
 const inFront = createParticles(110, 0.8);
-const inFace = createParticles(75, 0.45);
 
 let time = Math.random() * 50;
 let strength = 0; // 0 is no dust, 1 is all of it
@@ -95,14 +94,11 @@ function paintAll() {
   // Same density on every screen size
   const share = Math.min(1, innerWidth * innerHeight / 600000);
 
+  // It keeps away from the middle, where the time is
   paint(dustBack, behind.slice(0, Math.round(behind.length * share)),
     { x, y, inner: 172 * scale, outer, scale }, time, strength);
   paint(dustFront, inFront.slice(0, Math.round(inFront.length * share)),
     { x, y, inner: 60 * scale, outer, scale }, time * 1.3, strength * 0.9);
-  // The face is round, or a wide window in compact mode, which cuts off what doesn't fit
-  const { clientWidth, clientHeight } = dustFace;
-  paint(dustFace, inFace,
-    { x: clientWidth / 2, y: clientHeight / 2, inner: 20 * scale, outer: clientWidth * 0.47, scale }, time, strength * 0.75);
 }
 
 function frame(now) {

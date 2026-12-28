@@ -35,7 +35,7 @@
         </button>
 
         <fieldset class="picker">
-          <legend>House</legend>
+          <legend>Theme</legend>
           <div class="house-options">
             <label class="house-option" data-house="gryffindor">
               <input type="radio" name="house" value="gryffindor" checked>Gryffindor
@@ -48,6 +48,18 @@
             </label>
             <label class="house-option" data-house="hufflepuff">
               <input type="radio" name="house" value="hufflepuff">Hufflepuff
+            </label>
+            <label class="house-option" data-house="slate">
+              <input type="radio" name="house" value="slate">Slate
+            </label>
+            <label class="house-option" data-house="stone">
+              <input type="radio" name="house" value="stone">Stone
+            </label>
+            <label class="house-option" data-house="mist">
+              <input type="radio" name="house" value="mist">Mist
+            </label>
+            <label class="house-option" data-house="dusk">
+              <input type="radio" name="house" value="dusk">Dusk
             </label>
           </div>
         </fieldset>
@@ -127,11 +139,11 @@
           <button class="crown" id="startStopBtn"></button>
           <button class="pusher" id="menuBtn" aria-label="Menu" title="Menu"></button>
           <div class="dial-track"></div>
-          <canvas class="dust-face" id="dustFace"></canvas>
           <svg id="dialRing" viewBox="0 0 359 359" aria-hidden="true"></svg>
           <svg class="dial-needle" id="dialNeedle" viewBox="0 0 359 359" aria-hidden="true">
             <path d="M178.2 -3h2.6V29h-2.6Z"/>
           </svg>
+          <div class="dial-line" id="dialLine" aria-hidden="true"></div>
           <div class="dial-time" id="currentTime"></div>
           <div class="dial-label" id="dialLabel"></div>
         </div>

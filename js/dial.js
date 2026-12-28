@@ -1,7 +1,7 @@
 // The dial: a ring with one arc per session, and a needle that moves around it.
 // The arcs disappear behind the needle, so what is left in color is the time that is left.
 import { state } from './state.js';
-import { dialRing, dialNeedle, dialLabel } from './dom.js';
+import { dialRing, dialNeedle, dialLine, dialLabel } from './dom.js';
 
 const CENTER = 179.5;
 // The middle of the ring. Its width, 22, is in style.css.
@@ -41,6 +41,10 @@ export function buildDial() {
     <g transform="rotate(-90 ${CENTER} ${CENTER})">${sessions}</g>
     ${dividers}
   `;
+
+  // The same, unrolled, for compact mode
+  dialLine.innerHTML = `<div class="dial-line-sessions">${arcs.map(arc =>
+    `<div class="${arc.rest ? 'rest' : 'work'}" style="flex: ${arc.to - arc.from} 0 0"></div>`).join('')}</div>`;
 }
 
 // Moves the needle and the arcs to where the timer is now
@@ -52,6 +56,7 @@ export function updateDial() {
   const now = (total - left) / total * 360;
 
   dialNeedle.style.transform = `rotate(${now}deg)`;
+  dialLine.style.setProperty('--now', `${now / 3.6}%`);
 
   dialRing.querySelectorAll('.dial-arc').forEach((el, i) => {
     const from = Math.max(arcs[i].from, now) / 360 * RING_LENGTH;

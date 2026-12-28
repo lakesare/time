@@ -1,4 +1,4 @@
-/* ----- House themes ----- */
+/* ----- Themes: the four houses, and four calm ones ----- */
 
 /* --ground is behind everything. --line is for everything that is drawn or written.
    --dust-* also color the glow behind the dial, and are read by dust.js. */
@@ -61,6 +61,67 @@
   --dust-light: #ffe676;
   --dust-mid: #f7c834;
   --dust-deep: #e0a51a;
+}
+
+/* Four calm ones, with hardly any color */
+[data-house="slate"] {
+  --work: #47515b;
+  --on-work: #e4e4df;
+  --rest: #8f8a80;
+  --on-rest: #1b1a17;
+  --line-dim: #918e87;
+  --line: #b3b0a8;
+  --line-bright: #dfdcd4;
+  --ground: #1c1e20;
+  --dust-core: #fbf9f3;
+  --dust-light: #dcd7ca;
+  --dust-mid: #a8a295;
+  --dust-deep: #7d786d;
+}
+
+[data-house="stone"] {
+  --work: #5a544c;
+  --on-work: #ebe7de;
+  --rest: #a39c8f;
+  --on-rest: #1e1b16;
+  --line-dim: #9a9388;
+  --line: #bdb6a9;
+  --line-bright: #e6e0d3;
+  --ground: #1f1d1a;
+  --dust-core: #fdf9ef;
+  --dust-light: #e2d8c4;
+  --dust-mid: #b0a48f;
+  --dust-deep: #857a68;
+}
+
+[data-house="mist"] {
+  --work: #4d5a5c;
+  --on-work: #e6e9e6;
+  --rest: #a7a39a;
+  --on-rest: #1c1d1b;
+  --line-dim: #8f9694;
+  --line: #b1b7b3;
+  --line-bright: #dee2dd;
+  --ground: #22282a;
+  --dust-core: #f8fbf8;
+  --dust-light: #d3dcd6;
+  --dust-mid: #9aa8a3;
+  --dust-deep: #6f7e7a;
+}
+
+[data-house="dusk"] {
+  --work: #565266;
+  --on-work: #e8e5e6;
+  --rest: #a3958f;
+  --on-rest: #1f1a1a;
+  --line-dim: #968f94;
+  --line: #b9b1b2;
+  --line-bright: #e4dcd9;
+  --ground: #201f27;
+  --dust-core: #fdf8f7;
+  --dust-light: #e0d3d2;
+  --dust-mid: #ab9ea4;
+  --dust-deep: #7f7480;
 }
 
 /* ----- Fonts ----- */
@@ -518,20 +579,22 @@ input[type="checkbox"]:focus-visible {
 
 .house-options {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  /* The houses are in the left column, the calm themes in the right one */
+  grid-template: repeat(4, auto) / 1fr 1fr;
+  grid-auto-flow: column;
+  gap: 10px 12px;
 }
 
-/* Each option is drawn in the colors of its own house */
+/* Each option is drawn in its own colors */
 .house-option {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: 64px;
+  height: 52px;
   padding: 0 13px 9px;
   border-radius: 12px;
   background:
-    linear-gradient(90deg, var(--work) 58%, #0000 58% 61%, var(--rest) 61%) 13px 14px / calc(100% - 26px) 8px no-repeat,
+    linear-gradient(90deg, var(--work) 58%, #0000 58% 61%, var(--rest) 61%) 13px 12px / calc(100% - 26px) 7px no-repeat,
     var(--ground);
   color: var(--line-bright);
   /* The longest names just fit */
@@ -759,13 +822,6 @@ body.rest-mode .dial-halo {
   border-radius: 50%;
 }
 
-.dust-face {
-  inset: 14.76%;
-  width: 70.48%;
-  height: 70.48%;
-  border-radius: 50%;
-}
-
 .dial > svg {
   inset: 0;
   width: 100%;
@@ -970,41 +1026,19 @@ body.timer-completed .dial-time {
   overflow: hidden;
 }
 
-/* The current block has a light at its left edge, made of dust. It flickers while the timer runs, and
-   glows quietly when it is paused. It is there twice, under the text of the colored part and under
-   that of the rest. */
+/* The current block has a dot at its left edge, like the ones on top. It is there twice, under the text
+   of the colored part and under that of the rest. */
 .timer-block.active .block-channel::before,
 .timer-block.active .block-fill::before {
   content: '';
   position: absolute;
   top: 50%;
   left: 23px;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  background: radial-gradient(closest-side, var(--dust-core) 14%, color-mix(in srgb, var(--dust-light) 90%, transparent) 26%, color-mix(in srgb, var(--dust-mid) 40%, transparent) 48%, color-mix(in srgb, var(--dust-deep) 12%, transparent) 72%, transparent);
-  opacity: 0.55;
-  transition: opacity 0.6s;
-}
-
-body.running .timer-block.active .block-channel::before,
-body.running .timer-block.active .block-fill::before {
-  opacity: 1;
-  animation: flicker 2.6s ease-in-out infinite;
-}
-
-@keyframes flicker {
-  0%, 100% { transform: scale(0.8); }
-  30% { transform: scale(1); }
-  45% { transform: scale(0.9); }
-  70% { transform: scale(1.1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.running .timer-block.active .block-channel::before,
-  body.running .timer-block.active .block-fill::before {
-    animation: none;
-  }
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* What shows where the time has run out */
@@ -1035,14 +1069,14 @@ body.running .timer-block.active .block-fill::before {
   color: var(--on-rest);
 }
 
-/* Above the light */
+/* Above the dot */
 .block-content {
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  /* On the left there is room for the light */
+  /* On the left there is room for the dot */
   padding: 0 24px 0 44px;
 }
 
@@ -1057,12 +1091,12 @@ body.running .timer-block.active .block-fill::before {
   font-variant-numeric: tabular-nums;
 }
 
-/* ----- Compact mode: no dial, only the number with the buttons above it ----- */
-
-/* From the number's panel to the buttons */
-body.compact {
-  --above: 6px;
+/* The ring of compact mode, unrolled into a line: a track, the sessions on it, and the hand */
+.dial-line {
+  display: none;
 }
+
+/* ----- Compact mode: the ring is unrolled into a line above the number, with the buttons on it ----- */
 
 body.compact.screen-timer {
   padding-top: 58px;
@@ -1077,54 +1111,94 @@ body.compact .dial {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  --dot: calc(100cqw / 335);
+  --dot: calc(100cqw / 380);
 }
 
 body.compact :is(.dial-track, #dialRing, #dialNeedle) {
   display: none;
 }
 
-body.compact .dial-halo {
-  inset: 0;
-  border-radius: 0;
+body.compact .dial-line {
+  --now: 0%;
+
+  display: block;
+  /* As wide as the bars */
+  inset: 0 3px auto;
+  height: 12px;
 }
 
-body.compact .dust-face {
+.dial-line::before,
+.dial-line-sessions {
+  content: '';
+  position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   border-radius: 4px;
 }
 
+.dial-line::before {
+  background: color-mix(in srgb, var(--line) 9%, transparent);
+}
+
+/* What is over is cut off */
+.dial-line-sessions {
+  display: flex;
+  overflow: hidden;
+  clip-path: inset(0 0 0 var(--now));
+}
+
+.dial-line-sessions .work {
+  background: var(--work);
+}
+
+.dial-line-sessions .rest {
+  background: var(--rest);
+}
+
+.dial-line-sessions :not(:first-child) {
+  border-left: 3px solid var(--ground);
+}
+
+/* The hand */
+.dial-line::after {
+  content: '';
+  position: absolute;
+  inset: -3px auto -3px var(--now);
+  width: 2.4px;
+  margin-left: -1.2px;
+  background: var(--line-bright);
+}
+
+body.compact .dial-halo {
+  /* Fades out before the edge of the screen */
+  inset: -70% 0;
+}
+
 body.compact .dial-time {
-  inset: 0 0 9cqw;
+  inset: 12px 0 9cqw;
   height: auto;
-  font-size: 41cqw;
+  font-size: 38cqw;
 }
 
 body.compact .dial-time.long {
-  font-size: 34cqw;
+  font-size: 32cqw;
 }
 
 body.compact .dial-label {
-  inset: calc(50% + 14cqw) 0 auto;
+  inset: calc(50% + 15cqw) 0 auto;
   font-size: calc(7.4cqw * var(--title-size));
 }
 
-body.compact .crown {
-  bottom: calc(100% + var(--above) + 11 * var(--dot));
-}
-
 body.compact .pusher {
-  bottom: calc(100% + var(--above));
+  /* The dot is above the end of the line */
+  bottom: 100%;
   left: auto;
-  right: calc(26 * var(--dot));
+  right: calc(3px - 11 * var(--dot));
   top: auto;
   transform: none;
 }
 
-/* Upright, the panel is a low strip of a fixed height, and the blocks get the rest of the screen.
-   With few blocks everything together stands in the middle. */
+/* Upright, the time takes a fixed height, and the blocks get the rest of the screen. With few blocks
+   everything together stands in the middle. */
 @media not all and (orientation: landscape) and (max-height: 500px) {
   body.compact.screen-timer {
     align-items: center;
@@ -1133,38 +1207,33 @@ body.compact .pusher {
 
   body.compact .dial-space {
     flex: none;
-    height: 124px;
+    height: 168px;
     min-height: 0;
   }
 
-  body.compact .dial {
-    /* Lower buttons, to go with the lower window */
-    --dot: calc(100cqw / 460);
-  }
-
   body.compact .dial-time {
-    inset: 0 0 13px;
-    font-size: min(36cqw, 128px);
+    inset: 25px 0 35px;
+    font-size: min(35cqw, 122px);
   }
 
   body.compact .dial-time.long {
-    font-size: min(31cqw, 112px);
+    font-size: min(30cqw, 106px);
   }
 
   body.compact .dial-label {
-    inset: auto 0 7px;
-    font-size: calc(18px * var(--title-size));
+    inset: auto 0 21px;
+    font-size: calc(20px * var(--title-size));
   }
 
   body.compact .timer-blocks {
-    --reserved: 194px;
+    --reserved: 240px;
     --lowest: 30px;
-    --highest: 60px;
+    --highest: 56px;
   }
 }
 
 body.compact.timer-completed .dial-time {
-  inset: 0;
+  inset: 12px 0 0;
   font-size: 17.5cqw;
 }
 
@@ -1199,6 +1268,10 @@ body.compact.timer-completed .dial-time {
     overflow: visible;
   }
 
+  body.compact .dial-halo {
+    inset: 0;
+  }
+
   body.compact .dial-space {
     top: 63px;
     height: calc(100dvh - 75px);
@@ -1224,7 +1297,7 @@ body.compact.timer-completed .dial-time {
   }
 
   body.compact .timer-blocks {
-    --reserved: 260px;
+    --reserved: 304px;
   }
 }
 
@@ -1233,6 +1306,11 @@ body.compact.timer-completed .dial-time {
   body:not(.screen-timer) {
     align-items: stretch;
     padding: 48px 20px 50px;
+  }
+
+  body.screen-timer {
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .container {
@@ -1249,6 +1327,9 @@ body.compact.timer-completed .dial-time {
      on phones: they widen the whole page, and the menu with it. */
   .timer-section {
     overflow-x: clip;
+    /* The space at the sides is in here, so that the glow is only cut off at the edge of the screen */
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   /* Setup screen: the button is at the bottom, in the normal flow, so a long list of saved timers
