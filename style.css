@@ -1,3 +1,9 @@
+:root {
+  /* --work and --on-work, the text on top of it, are set from the display settings */
+  --rest: #dd9a2c;
+  --on-rest: #331f08;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,13 +11,8 @@
 }
 
 body {
-  --paper: #f5f1e8;
-  --ink: #3d2817;
-  --ink-muted: #3d281799;
-  --track: #3d28170f;
-
   font-family: 'Crimson Text', serif;
-  background: var(--paper);
+  background: #f5f1e8;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -22,18 +23,6 @@ body {
   transition: background-color 1s ease-in-out;
 }
 
-body.rest-mode {
-  --paper: #1d2c3a;
-  --ink: #efe6d5;
-  --ink-muted: #efe6d59e;
-  --track: #efe6d524;
-}
-
-/* The START button is fixed to the bottom, so leave room for it under a long list of blocks */
-body.screen-timer {
-  padding-bottom: 130px;
-}
-
 .container {
   max-width: 600px;
   width: 100%;
@@ -41,7 +30,7 @@ body.screen-timer {
 
 h1 {
   text-align: center;
-  color: var(--ink);
+  color: #3d2817;
   font-size: 3rem;
   line-height: 1;
   margin-bottom: 40px;
@@ -53,132 +42,6 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-body.setting-large-time.screen-timer h1 {
-  font-size: min(9rem, 38vw, 28vh);
-  height: auto;
-  letter-spacing: -1px;
-}
-
-body.setting-large-time.screen-timer h1.long {
-  font-size: min(9rem, 31vw, 28vh);
-}
-
-body.setting-large-time.screen-timer.timer-completed h1 {
-  font-size: 3rem !important;
-  height: 6rem !important;
-}
-
-body.timer-completed h1 {
-  font-size: 3rem !important;
-  height: 3rem !important;
-}
-
-.timer-blocks {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  /* Keeps the blocks under the START button, otherwise they swallow its clicks when they reach
-     down to it */
-  isolation: isolate;
-}
-
-.timer-block {
-  position: relative;
-  /* What shows where the time has run out */
-  background: var(--track);
-  color: var(--ink);
-  border-radius: 4px;
-  overflow: hidden;
-  transition: background-color 1s ease-in-out, color 1s ease-in-out;
-}
-
-.timer-block.work {
-  height: 60px;
-}
-
-.timer-block.rest {
-  height: 30px;
-}
-
-/* As wide as the block, but only its remaining part is visible */
-.block-fill {
-  position: absolute;
-  inset: 0;
-  color: #3d2817;
-  clip-path: inset(0 calc(100% - var(--remaining, 100%)) 0 0);
-  transition: clip-path 0.5s ease;
-}
-
-.timer-block.work .block-fill {
-  background: var(--custom-work-color, #839da3);
-}
-
-.timer-block.rest .block-fill {
-  background: #e4dbc9;
-}
-
-.block-content {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100%;
-  padding: 0 30px;
-  font-weight: 600;
-}
-
-.block-label {
-  font-size: 20px;
-}
-
-.block-time {
-  font-size: 21px;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-block.active .block-label::before {
-  content: '';
-  position: absolute;
-  left: 11px;
-  top: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  border-radius: 50%;
-}
-
-.timer-block.completed {
-  color: var(--ink-muted);
-}
-
-.controls {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  padding: 20px;
-  padding-bottom: 40px;
-  background: transparent;
-}
-
-.menu-button {
-  position: fixed;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #e4dbc9;
-  border: 2px solid #3d28177d;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-  display: none;
 }
 
 .sound-blocked-button {
@@ -203,16 +66,6 @@ body.timer-completed h1 {
   box-shadow: none;
 }
 
-.menu-button.visible {
-  display: block;
-}
-
-.menu-button:hover {
-  background: #d4c5a9;
-  transform: translateX(-50%) translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
 button {
   position: relative;
   font-family: 'Crimson Text', serif;
@@ -226,21 +79,6 @@ button {
   cursor: pointer;
   transition: all 0.3s ease;
   letter-spacing: 1px;
-}
-
-#startStopBtn {
-  font-size: 20px;
-  min-width: 200px;
-}
-
-body.rest-mode #startStopBtn {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: var(--ink-muted);
-}
-
-#resetBtn {
-  display: none;
 }
 
 button:hover {
@@ -341,10 +179,6 @@ button:disabled:hover {
   color: #3d2817;
   font-weight: 600;
   cursor: pointer;
-}
-
-.timer-section.hidden {
-  display: none;
 }
 
 .menu-overlay {
@@ -481,16 +315,17 @@ button:disabled:hover {
 .sessions-field .session-tile {
   flex: calc(var(--minutes) * 60) 1 0;
   font-weight: 600;
-  color: #3d2817;
   line-height: 24px;
 }
 
 .session-tile.work {
-  background: var(--custom-work-color, #839da3);
+  background: var(--work);
+  color: var(--on-work);
 }
 
 .session-tile.rest {
-  background: #f5f1e8;
+  background: var(--rest);
+  color: var(--on-rest);
 }
 
 .saved-timer-delete {
@@ -536,7 +371,586 @@ button:disabled:hover {
   box-shadow: none;
 }
 
-/* Phones: use the full width and height */
+/* ----- Timer screen: a brass instrument on leather, after the alethiometer ----- */
+
+body.screen-timer {
+  --brass: conic-gradient(from 15deg, #7d5f2e, #c6a664 7%, #9b793c 16%, #dcc284 26%, #8c6b34 37%, #b99754 49%, #7d5f2e 58%, #cfb06e 70%, #947238 82%, #bf9d5a 92%, #7d5f2e);
+  --gold: #d9bf85;
+
+  align-items: stretch;
+  min-height: 100dvh;
+  /* The button is fixed to the bottom, so leave room for it under a long list of blocks */
+  padding: 26px 8px 148px;
+  /* The glow behind the dial is wider than a phone */
+  overflow-x: hidden;
+  background: #33211a;
+  color: var(--gold);
+}
+
+body.screen-timer h1 {
+  display: none;
+}
+
+body.screen-timer .container {
+  display: flex;
+  max-width: 460px;
+}
+
+.timer-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.timer-section.hidden {
+  display: none;
+}
+
+/* Leather, gilt lines and the dust behind the instrument */
+
+.backdrop,
+.leather,
+.dust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop {
+  z-index: -1;
+}
+
+.leather {
+  background:
+    radial-gradient(ellipse at 50% 32%, #0000 35%, #000a),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.11' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='235' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23l)'/%3E%3C/svg%3E"),
+    #33211a;
+  background-blend-mode: normal, soft-light, normal;
+}
+
+.gilt {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c6a05a;
+  border-radius: 34px;
+  opacity: 0.7;
+}
+
+.gilt::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #c6a05a;
+  border-radius: 27px;
+}
+
+.gilt-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #c6a05a;
+  stroke-width: 0.9;
+}
+
+.gilt-corner:nth-of-type(2) { left: auto; right: 0; transform: scaleX(-1); }
+.gilt-corner:nth-of-type(3) { top: auto; bottom: 0; transform: scaleY(-1); }
+.gilt-corner:nth-of-type(4) { inset: auto 0 0 auto; transform: scale(-1); }
+
+.dust-front {
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* The dial takes the space the blocks leave, within reason */
+
+.dial-space {
+  flex: 1;
+  min-height: 264px;
+  /* For the crown */
+  padding-top: 44px;
+  margin-bottom: 24px;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+/* Everything in the dial is in percents of its width, or in cqw, which is the same for text */
+.dial {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.dial > * {
+  position: absolute;
+}
+
+.dial-halo {
+  inset: -28%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffcf6b 60%, #eaa43c8c 72%, #d98a2040 86%, #d98a2000);
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+body.rest-mode .dial-halo {
+  opacity: 0.55;
+}
+
+.dial-case,
+.dial-groove,
+.dial-track,
+.dial-rim,
+.dial-face {
+  border-radius: 50%;
+}
+
+.dial-case {
+  inset: 0;
+  background: repeating-radial-gradient(circle, #0000 0 1px, #2a1a0616 1px 2px), var(--brass);
+  box-shadow: 0 14px 26px #000b, 0 3px 5px #000a, inset 0 0 0 1px #f2dfae88, inset 0 0 0 2px #5a4119;
+}
+
+.dial-groove {
+  inset: 3.06%;
+  background: #6b4f25;
+  box-shadow: inset 0 2px 5px #000b, 0 0 0 1px #3c2a0f, 0 1px 0 1px #f2dfae66;
+}
+
+.dial-track {
+  inset: 3.34%;
+  background: repeating-radial-gradient(circle, #0000 0 1px, #1a0f0320 1px 2px), radial-gradient(#8e6e39, #a88649);
+}
+
+.dial-rim {
+  inset: 13.1%;
+  background: repeating-radial-gradient(circle, #0000 0 1px, #2a1a0618 1px 2px), var(--brass);
+  box-shadow: 0 0 0 1px #3c2a0f;
+  transform: rotate(140deg);
+}
+
+.dial-face {
+  inset: 14.76%;
+  background: radial-gradient(#f6eeda, #efe4c9 70%, #dccba4);
+  box-shadow: inset 0 4px 9px #3b250c99, inset 0 0 0 1px #3c2a0f;
+}
+
+/* During rest the face goes dark. Gradients can't be animated, so the dark one fades in on top. */
+.dial-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(#2c1d0f, #1a1008 75%, #0e0804);
+  box-shadow: inset 0 4px 10px #000c, inset 0 0 0 1px #0b0a08;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+body.rest-mode .dial-face::after {
+  opacity: 1;
+}
+
+.dust-face {
+  inset: 14.76%;
+  width: 70.48%;
+  height: 70.48%;
+  border-radius: 50%;
+}
+
+.dial > svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dial-ticks {
+  stroke: #2f1f0a;
+}
+
+.dial-ticks-light {
+  stroke: #f2dfae;
+  stroke-opacity: 0.5;
+}
+
+.dial-rosette {
+  fill: none;
+  stroke: #7a5a2b70;
+  stroke-width: 0.6;
+  transition: stroke 1s;
+}
+
+body.rest-mode .dial-rosette {
+  stroke: #c9ad7266;
+}
+
+.dial-arc {
+  fill: none;
+  stroke-width: 22;
+}
+
+.dial-arc.work {
+  stroke: var(--work);
+}
+
+.dial-arc.rest {
+  stroke: var(--rest);
+}
+
+.dial-divider {
+  stroke: #dcc284;
+  stroke-width: 2.4;
+}
+
+.dial-symbol.work {
+  fill: var(--on-work);
+}
+
+.dial-symbol.rest {
+  fill: var(--on-rest);
+}
+
+/* Bare brass, with the symbol only engraved in it */
+.dial-symbol.used-up {
+  fill: #5a431d;
+}
+
+.dial-needle {
+  transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.dial-time {
+  inset: 32% 14% auto;
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18cqw;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #32200f;
+  text-shadow: 0 1px 0 #fff9;
+  transition: color 1s;
+}
+
+body.setting-large-time .dial-time {
+  font-size: 27cqw;
+}
+
+body.setting-large-time .dial-time.long {
+  font-size: 22cqw;
+}
+
+body.timer-completed .dial-time {
+  font-size: 12.5cqw;
+}
+
+.dial-label {
+  inset: 64.5% 0 auto;
+  text-align: center;
+  font: 6.7cqw/1 'IM Fell English SC', serif;
+  color: #6a4a22;
+  transition: color 1s;
+}
+
+body.rest-mode .dial-time {
+  color: #ffe7a8;
+  text-shadow: 0 0 16px #f0b040aa, 0 1px 2px #000;
+}
+
+body.rest-mode .dial-label {
+  color: #e5c172;
+}
+
+/* The winding crown opens the menu */
+
+.crown {
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: 60px;
+  height: 30px;
+  margin-left: -30px;
+  padding: 0;
+  border: none;
+  border-radius: 5px 5px 3px 3px;
+  background:
+    linear-gradient(90deg, #0009, #0000 22%, #fff3 38%, #0000 58%, #0009),
+    repeating-linear-gradient(90deg, #5f4620 0 1px, #d2b371 1px 3px, #a07d3e 3px 5px);
+  box-shadow: inset 0 2px 0 #ecd59b88, inset 0 -2px 0 #0005, 0 3px 5px #0009;
+  transition: transform 0.1s;
+}
+
+/* A larger area to tap than the crown itself */
+.crown::after,
+.crown:hover::after {
+  content: '';
+  position: absolute;
+  inset: -14px -24px -6px;
+}
+
+.crown:hover {
+  background:
+    linear-gradient(90deg, #0009, #0000 22%, #fff5 38%, #0000 58%, #0009),
+    repeating-linear-gradient(90deg, #5f4620 0 1px, #d2b371 1px 3px, #a07d3e 3px 5px);
+  box-shadow: inset 0 2px 0 #ecd59b88, inset 0 -2px 0 #0005, 0 3px 5px #0009;
+  transform: none;
+}
+
+.crown:active {
+  transform: translateY(5px);
+}
+
+.crown-stem {
+  left: 50%;
+  bottom: calc(100% - 4px);
+  width: 28px;
+  height: 16px;
+  margin-left: -14px;
+  background: linear-gradient(90deg, #4d3817, #c9a964 40%, #8b6a33 65%, #3d2c12);
+}
+
+/* Enamel bars in brass frames */
+
+.timer-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.timer-block {
+  padding: 3px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #d9bd7c, #8a6932 45%, #b8965a);
+  box-shadow: 0 3px 5px #0009, inset 0 1px 0 #f4e3b577;
+  transition: opacity 0.6s;
+}
+
+.timer-block.work {
+  height: 56px;
+}
+
+.timer-block.rest {
+  height: 34px;
+}
+
+.timer-block.completed {
+  opacity: 0.42;
+}
+
+/* What shows where the time has run out */
+.block-channel {
+  position: relative;
+  height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #1c120b;
+  box-shadow: inset 0 3px 5px #000;
+}
+
+/* As wide as the block, but only its remaining part is visible */
+.block-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--remaining, 100%)) 0 0);
+  transition: clip-path 0.5s ease;
+}
+
+.timer-block.work .block-fill {
+  background: var(--work);
+  color: var(--on-work);
+}
+
+.timer-block.rest .block-fill {
+  background: var(--rest);
+  color: var(--on-rest);
+}
+
+/* The glaze */
+.block-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#ffffff2e, #fff0 18%, #0000 80%, #0003);
+  box-shadow: inset 0 0 6px #0004;
+}
+
+/* The brass wire where the enamel ends */
+.block-channel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--remaining, 100%) - 1px);
+  width: 2px;
+  background: #cfb06e;
+  box-shadow: 2px 0 4px #000a;
+  transition: left 0.5s ease;
+}
+
+.timer-block.completed .block-channel::after {
+  display: none;
+}
+
+.block-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 18px 0 16px;
+}
+
+.block-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 22px/1 'IM Fell English SC', serif;
+}
+
+.block-label svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
+.block-label span {
+  /* The font sits high in its line */
+  position: relative;
+  top: 2px;
+}
+
+.block-time {
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The engraved plate. It latches: pressed in while the timer runs, popped out when it is paused. */
+
+.controls {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 52px 46px;
+  pointer-events: none;
+}
+
+.plate-slot {
+  width: 100%;
+  max-width: 300px;
+  height: 74px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background: #0c0704;
+  box-shadow: inset 0 3px 7px #000, 0 1px 0 #ffe6ae33;
+  pointer-events: auto;
+}
+
+#startStopBtn,
+#startStopBtn:hover {
+  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.5' fill='%239c7a3f' stroke='%234d3817'/%3E%3Cpath d='M2.6 1.9A5 5 0 0 1 9.4 1.9' fill='none' stroke='%23f4e3b5' stroke-opacity='.7'/%3E%3Cpath d='M2.4 3.6L9.6 8.4' stroke='%2333220c' stroke-width='1.6'/%3E%3C/svg%3E");
+
+  position: relative;
+  top: -5px;
+  width: 100%;
+  height: 70px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background:
+    var(--screw) 14px center / 12px no-repeat,
+    var(--screw) right 14px center / 12px no-repeat,
+    repeating-linear-gradient(90deg, #fff1 0 1px, #0000 1px 3px, #0000000d 3px 4px),
+    linear-gradient(#dcc083, #c09d58);
+  color: #1d1004;
+  font: 36px/68px 'IM Fell English SC', serif;
+  letter-spacing: 1px;
+  -webkit-text-stroke: 0.7px #1d1004;
+  text-shadow: 0 1.5px 0 #f7e6b8;
+  opacity: 1;
+  transform: none;
+  box-shadow: inset 0 1px 0 #f7e7bd, inset 1px 0 0 #e4cb8e88, inset 0 -1px 0 #6b4f22, 0 6px 0 #6b5025, 0 6px 0 1px #2c1e0b, 0 11px 10px #000c;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+/* The engraved line around the text. It also keeps the edges clickable while the plate moves. */
+#startStopBtn::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #5f451c;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 #f0dba566, inset 0 1px 0 #f0dba566;
+}
+
+#startStopBtn.pressed {
+  transform: translateY(5px);
+  box-shadow: inset 0 1px 0 #f7e7bd99, inset 0 -1px 0 #6b4f22, 0 1px 0 #6b5025, 0 2px 3px #000;
+}
+
+#startStopBtn:active {
+  transform: translateY(7px);
+}
+
+#startStopBtn:disabled {
+  transform: translateY(5px);
+  color: #1d1004b0;
+  -webkit-text-stroke-width: 0;
+  font-size: 30px;
+}
+
+#resetBtn {
+  display: none;
+}
+
+/* Phones held sideways: the dial on the left, the blocks and the button on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.screen-timer {
+    padding: 22px 24px;
+  }
+
+  body.screen-timer .container {
+    max-width: 800px;
+  }
+
+  .timer-section:not(.hidden) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+
+  .dial-space {
+    position: sticky;
+    top: 22px;
+    height: calc(100dvh - 44px);
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .timer-blocks {
+    padding-bottom: 104px;
+  }
+
+  .controls {
+    left: 50%;
+    right: max(24px, 50% - 400px);
+    padding: 0 12px 24px;
+  }
+}
+
+/* ----- Phones: use the full width and height ----- */
 @media (max-width: 600px) {
   body {
     align-items: stretch;
@@ -547,16 +961,6 @@ button:disabled:hover {
   .container {
     display: flex;
     flex-direction: column;
-  }
-
-  /* Timer screen: the blocks sit above START, the time is in the middle of what is left */
-  body.screen-timer {
-    padding-top: 80px;
-  }
-
-  body.screen-timer h1 {
-    flex: 1;
-    margin-bottom: 24px;
   }
 
   /* Setup screen: the button is at the bottom, where START is on the timer screen. It is in the

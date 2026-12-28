@@ -1,10 +1,12 @@
 // Timer blocks, ticking, start/stop/reset and restoring saved progress
 import { state } from './state.js';
 import {
-  timerBlocks, setupPanel, timerSection, startStopBtn, menuBtn, currentTime,
+  timerBlocks, setupPanel, timerSection, startStopBtn, currentTime, themeColor,
   sessionsInput, startWithRestCheckbox, showWorkNumbersCheckbox,
 } from './dom.js';
 import { clearTimerProgress, loadTimerProgress } from './storage.js';
+import { buildDial, updateDial } from './dial.js';
+import { updateDust } from './dust.js';
 import { requestWakeLock, releaseWakeLock } from './pwa.js';
 import { playChime, scheduleChimes, cancelChimes, chimesDue, updateSoundBlockedWarning } from './sound.js';
 
@@ -62,6 +64,7 @@ export function generateTimerBlocks() {
   });
 
   state.blocks = document.querySelectorAll('.timer-block');
+  buildDial();
   return true;
 }
 
@@ -77,13 +80,21 @@ function createBlock(type, number, duration, index, isFirstWork = false, showWor
 
   const content = `
     <div class="block-content">
-      <span class="block-label">${label}</span>
+      <span class="block-label">
+        <svg aria-hidden="true"><use href="#${type === 'work' ? 'symbolWork' : 'symbolRest'}"/></svg>
+        <span>${label}</span>
+      </span>
       <span class="block-time">${formatTime(duration)}</span>
     </div>
   `;
   // The colored fill has its own copy of the text and is cut off where the remaining time ends,
   // so the text is readable both on the fill and next to it
-  block.innerHTML = `${content}<div class="block-fill" aria-hidden="true">${content}</div>`;
+  block.innerHTML = `
+    <div class="block-channel">
+      ${content}
+      <div class="block-fill" aria-hidden="true">${content}</div>
+    </div>
+  `;
 
   timerBlocks.appendChild(block);
   state.timeRemaining[index] = duration;
@@ -141,8 +152,14 @@ function markBlockCompleted(block) {
 function showCurrentTime(seconds) {
   const text = formatTime(seconds);
   currentTime.textContent = text;
-  // "120:00" needs a smaller font than "50:00" to fit on a phone
+  // "120:00" needs a smaller font than "50:00" to fit in the dial
   currentTime.classList.toggle('long', text.length > 5);
+}
+
+// The button is a latch: it stays pressed in while the timer runs
+function setStartStopLabel(label) {
+  startStopBtn.textContent = label;
+  startStopBtn.classList.toggle('pressed', label === 'Pause' || label === 'Completed');
 }
 
 export function updateBlockDisplay(index) {
@@ -152,33 +169,39 @@ export function updateBlockDisplay(index) {
   setBlockTime(block, formatTime(remaining));
   block.style.setProperty('--remaining', `${(remaining / block.dataset.duration) * 100}%`);
   showCurrentTime(remaining);
+  updateDial();
 }
 
 export function updateRestMode() {
   const { blocks, currentBlockIndex } = state;
   const inRest = currentBlockIndex < blocks.length && blocks[currentBlockIndex].classList.contains('rest');
   document.body.classList.toggle('rest-mode', inRest);
+  updateDust();
 }
 
 // ----- Screens -----
 
-// Switches from the setup panel to a fresh, not yet started timer
-export function showTimerScreen() {
+function switchToTimerScreen() {
   setupPanel.classList.add('hidden');
   timerSection.classList.remove('hidden');
-  menuBtn.classList.add('visible');
+  document.body.classList.add('screen-timer');
+  themeColor.content = '#33211a';
+}
+
+// Switches from the setup panel to a fresh, not yet started timer
+export function showTimerScreen() {
+  switchToTimerScreen();
   state.currentBlockIndex = 0;
   state.isRunning = false;
   state.timerStarted = false;
-  startStopBtn.textContent = 'START';
+  setStartStopLabel('Start');
   startStopBtn.disabled = false;
-  document.body.classList.add('screen-timer');
 }
 
 export function showSetupScreen() {
   setupPanel.classList.remove('hidden');
   timerSection.classList.add('hidden');
-  currentTime.textContent = 'Pomodoro';
+  themeColor.content = '#f5f1e8';
   document.body.classList.remove('screen-timer');
   document.body.classList.remove('rest-mode');
 }
@@ -218,10 +241,11 @@ function completeTimer() {
   }
   cancelChimes();
   updateSoundBlockedWarning();
-  startStopBtn.textContent = 'COMPLETED';
+  setStartStopLabel('Completed');
   startStopBtn.disabled = true;
-  menuBtn.classList.add('visible');
   currentTime.textContent = 'Completed!';
+  currentTime.classList.remove('long');
+  updateDial();
   document.body.classList.remove('rest-mode');
   document.body.classList.add('timer-completed');
   releaseWakeLock();
@@ -266,8 +290,7 @@ export function startTimer(silent = false) {
   state.runStartedAt = Date.now();
   state.runStartIndex = state.currentBlockIndex;
   state.runStartRemaining = [...state.timeRemaining];
-  startStopBtn.textContent = 'PAUSE';
-  menuBtn.classList.remove('visible');
+  setStartStopLabel('Pause');
   document.body.classList.remove('timer-completed');
   state.blocks[state.currentBlockIndex].classList.add('active');
   updateRestMode();
@@ -288,8 +311,7 @@ export function stopTimer() {
     if (!state.isRunning) return;
   }
   state.isRunning = false;
-  startStopBtn.textContent = 'RESUME';
-  menuBtn.classList.add('visible');
+  setStartStopLabel('Resume');
   if (state.interval) {
     clearInterval(state.interval);
     state.interval = null;
@@ -302,7 +324,6 @@ export function stopTimer() {
 export function resetTimer() {
   stopTimer();
   clearTimerProgress();
-  menuBtn.classList.remove('visible');
   showSetupScreen();
   state.currentBlockIndex = 0;
   startStopBtn.disabled = false;
@@ -327,6 +348,7 @@ export function startNewTimer() {
   showTimerScreen();
   if (state.timeRemaining.length > 0) {
     showCurrentTime(state.timeRemaining[0]);
+    updateDial();
   }
   return true;
 }
@@ -361,9 +383,7 @@ export function restoreTimerProgress() {
       return false;
     }
 
-    setupPanel.classList.add('hidden');
-    timerSection.classList.remove('hidden');
-    document.body.classList.add('screen-timer');
+    switchToTimerScreen();
 
     state.blocks.forEach((block, index) => {
       if (index < state.currentBlockIndex) {
@@ -379,13 +399,11 @@ export function restoreTimerProgress() {
     if (progress.isRunning) {
       startTimer(true);
     } else if (state.timerStarted) {
-      startStopBtn.textContent = 'RESUME';
-      menuBtn.classList.add('visible');
+      setStartStopLabel('Resume');
       state.blocks[state.currentBlockIndex].classList.add('active');
       updateRestMode();
     } else {
-      startStopBtn.textContent = 'START';
-      menuBtn.classList.add('visible');
+      setStartStopLabel('Start');
     }
 
     return true;

@@ -13,12 +13,18 @@
   <link rel="manifest" href="/time/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/time/icon-192.png">
   <link rel="apple-touch-icon" href="/time/icon-512.png">
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Symbols for work (a quill) and rest (a bird) -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <symbol id="symbolWork" viewBox="-11.5 -11.5 23 23"><path d="M10.8-10.8C2-10.8-5-6-5.8 2.4L-10.2 10L-8.6 10.8L-4.8 4.6C-1 4.6 2 3.8 4.2 2.2L1.4 1.6L6.4.2C7.6-1 8.4-2.4 9-4L5.8-3.8L9.8-6.4C10.4-7.8 10.8-9.4 10.8-10.8Z"/></symbol>
+    <symbol id="symbolRest" viewBox="-11.5 -11.5 23 23"><path d="M10.4-3.2L7.2-4.6C5.8-5.6 3.8-5 3-3.4C.6-7.4-4-9.8-9.4-9.6C-6.8-7.6-5.4-5-4.4-2.2C-3.9-.8-3.2.4-2.2 1.4L-10.4 6.2L-5.6 6.2L-7 9.4C-3.4 8.2-.6 6.4 1.6 4.4C5 3.6 7 1.2 7.3-2.2Z"/></symbol>
+  </svg>
+
   <div class="container">
-    <h1 id="currentTime">Pomodoro</h1>
+    <h1>Pomodoro</h1>
 
     <button class="sound-blocked-button" id="soundBlockedBtn" hidden>SOUND IS OFF, TAP TO TURN ON</button>
 
@@ -48,10 +54,10 @@
         <div class="checkbox-container" style="flex-direction: column; align-items: flex-start; gap: 8px;">
           <label for="workColorPicker">Work rectangle color:</label>
           <div style="display: flex; gap: 10px; align-items: center;">
-            <div class="color-preset" data-color="#839da3" style="background: #839da3;" title="Blue"></div>
-            <div class="color-preset" data-color="#8cac75" style="background: #8cac75;" title="Green"></div>
-            <div class="color-preset" data-color="#d09189" style="background: #d09189;" title="Rose"></div>
-            <input type="color" id="workColorPicker" value="#839da3">
+            <div class="color-preset" data-color="#842f2b" style="background: #842f2b;" title="Garnet"></div>
+            <div class="color-preset" data-color="#2f5f49" style="background: #2f5f49;" title="Forest"></div>
+            <div class="color-preset" data-color="#2b4d7c" style="background: #2b4d7c;" title="Ink blue"></div>
+            <input type="color" id="workColorPicker" value="#842f2b">
           </div>
         </div>
 
@@ -84,15 +90,52 @@
     </div>
 
     <div class="timer-section hidden" id="timerSection">
-      <button class="menu-button" id="menuBtn"></button>
+      <!-- Leather with gilt lines, and the dust behind everything -->
+      <div class="backdrop" aria-hidden="true">
+        <div class="leather"></div>
+        <div class="gilt">
+          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+          <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
+        </div>
+        <canvas class="dust" id="dustBack"></canvas>
+      </div>
+
+      <div class="dial-space">
+        <div class="dial" id="dial">
+          <div class="dial-halo"></div>
+          <div class="crown-stem"></div>
+          <button class="crown" id="menuBtn" aria-label="Menu"></button>
+          <div class="dial-case"></div>
+          <div class="dial-groove"></div>
+          <div class="dial-track"></div>
+          <div class="dial-rim"></div>
+          <div class="dial-face"></div>
+          <canvas class="dust-face" id="dustFace"></canvas>
+          <svg id="dialRing" viewBox="0 0 359 359" aria-hidden="true"></svg>
+          <svg class="dial-needle" id="dialNeedle" viewBox="0 0 359 359" aria-hidden="true">
+            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" fill="#000" opacity=".5" transform="translate(2 3)"/>
+            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" fill="#f6e3ae" stroke="#2a1a08" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M179.5 7V64L173.5 57L177.1 50L177.1 32L172.5 27Z" fill="#b48f4a"/>
+            <circle cx="179.5" cy="57" r="2.2" fill="#2a1a08"/>
+          </svg>
+          <div class="dial-time" id="currentTime"></div>
+          <div class="dial-label" id="dialLabel"></div>
+        </div>
+      </div>
 
       <div class="timer-blocks" id="timerBlocks">
       </div>
 
       <div class="controls">
-        <button id="startStopBtn">START</button>
+        <div class="plate-slot">
+          <button id="startStopBtn">Start</button>
+        </div>
         <button id="resetBtn">RESET</button>
       </div>
+
+      <canvas class="dust dust-front" id="dustFront" aria-hidden="true"></canvas>
     </div>
   </div>
 

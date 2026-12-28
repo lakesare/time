@@ -9,7 +9,7 @@ import {
   loadDisplaySettings, saveDisplaySettings, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
-import { parseDurations, regenerateBlocksWithSettings, showSetupScreen } from './timer.js';
+import { parseDurations, regenerateBlocksWithSettings, showSetupScreen, stopTimer } from './timer.js';
 
 // ----- Menu -----
 
@@ -33,12 +33,19 @@ export function closeSettingsModal() {
   settingsModal.classList.remove('visible');
 }
 
+// Whether light text is easier to read than dark text on a "#rrggbb" color
+function isDark(color) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b < 140;
+}
+
 export function applyDisplaySettings() {
   document.body.classList.toggle('setting-large-time', largeTimeCheckbox.checked);
-  document.documentElement.style.setProperty('--custom-work-color', workColorPicker.value);
+  document.documentElement.style.setProperty('--work', workColorPicker.value);
+  document.documentElement.style.setProperty('--on-work', isDark(workColorPicker.value) ? '#f6e2c4' : '#331f08');
 
   // Regenerate blocks if a timer exists, to apply "show work numbers"
-  if (state.blocks.length > 0 && !state.isRunning) {
+  if (state.blocks.length > 0) {
     regenerateBlocksWithSettings();
   }
 
@@ -64,6 +71,7 @@ export function selectColorPreset(preset) {
 // "STOP THIS TIMER": abandon the current timer and go back to the setup screen
 export function goToSetup() {
   closeMenu();
+  if (state.isRunning) stopTimer();
   clearTimerProgress();
   state.blocks = [];
   state.timeRemaining = [];

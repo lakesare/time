@@ -7,6 +7,9 @@ import {
 
 // ----- Display settings -----
 
+// Presets of the previous design. They were picked for a light background, so they fall back to the new default.
+const RETIRED_WORK_COLORS = ['#839da3', '#8cac75', '#d09189'];
+
 export function loadDisplaySettings() {
   const showWorkNumbers = localStorage.getItem('showWorkNumbers');
   const largeTime = localStorage.getItem('largeTime');
@@ -18,7 +21,7 @@ export function loadDisplaySettings() {
   if (largeTime !== null) {
     largeTimeCheckbox.checked = largeTime === 'true';
   }
-  if (workColor !== null) {
+  if (workColor !== null && !RETIRED_WORK_COLORS.includes(workColor)) {
     workColorPicker.value = workColor;
   }
 }
