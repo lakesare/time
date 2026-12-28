@@ -65,25 +65,6 @@ export function saveView() {
   localStorage.setItem('compact', isCompact());
 }
 
-// ----- Last timer configuration -----
-
-export function loadTimerConfig() {
-  const lastTimer = localStorage.getItem('lastTimer');
-  const startWithRest = localStorage.getItem('startWithRest');
-
-  if (lastTimer) {
-    sessionsInput.value = lastTimer;
-  }
-  if (startWithRest !== null) {
-    startWithRestCheckbox.checked = startWithRest === 'true';
-  }
-}
-
-export function saveTimerConfig() {
-  localStorage.setItem('lastTimer', sessionsInput.value);
-  localStorage.setItem('startWithRest', startWithRestCheckbox.checked);
-}
-
 // ----- Saved timers list -----
 
 export function getSavedTimers() {

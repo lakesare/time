@@ -5,7 +5,7 @@ import {
   sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadTheme, saveTheme, getTheme, loadFont, saveFont, getFont, loadView, saveView, isCompact, loadTimerConfig,
+  loadTheme, saveTheme, getTheme, loadFont, saveFont, getFont, loadView, saveView, isCompact,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
 import { parseDurations, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
@@ -163,7 +163,6 @@ export function copyTimerLink(copyLinkBtn) {
 
 export function loadSettings() {
   loadTheme();
-  loadTimerConfig();
   applyTheme();
   loadFont();
   applyFont();

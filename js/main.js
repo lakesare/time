@@ -5,7 +5,7 @@ import {
   stopTimerBtn, closeMenuBtn, copyLinkBtn, menuOverlay, themeOptions, fontOptions, viewOptions,
   sessionsInput, startWithRestCheckbox,
 } from './dom.js';
-import { saveTimerConfig, saveTimerProgress } from './storage.js';
+import { saveTimerProgress } from './storage.js';
 import { startNewTimer, startTimer, stopTimer, restoreTimerProgress } from './timer.js';
 import {
   openMenu, closeMenu, chooseTheme, applyFont, applyView, goToSetup,
@@ -18,7 +18,6 @@ import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
 
 applySettingsBtn.addEventListener('click', () => {
   if (startNewTimer()) {
-    saveTimerConfig();
     saveToTimersList();
   }
 });

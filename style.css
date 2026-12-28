@@ -308,7 +308,7 @@ button {
   display: block;
   font-size: calc(22px * var(--title-size));
   line-height: 1.2;
-  margin-bottom: 9px;
+  margin-bottom: 15px;
 }
 
 .sessions-field {
