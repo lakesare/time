@@ -65,6 +65,9 @@ body.timer-completed h1 {
   display: flex;
   flex-direction: column;
   gap: 0px;
+  /* Keeps the z-indexes of the blocks' contents in here, otherwise they cover the START button
+     and swallow its clicks when the blocks reach down to it */
+  isolation: isolate;
 }
 
 .timer-block {
@@ -214,6 +217,7 @@ body.timer-completed h1 {
 }
 
 button {
+  position: relative;
   font-family: 'Crimson Text', serif;
   font-size: 1.1rem;
   font-weight: 600;
@@ -240,6 +244,14 @@ button:hover {
   background: #d4c5a9;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Hovering and pressing move the button by 2px. This keeps the edge it moved away from clickable
+   (4px = the 2px move + the 2px border). */
+button:hover::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 button:active {
