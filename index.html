@@ -63,18 +63,12 @@
     <div class="setup-panel" id="setupPanel">
       <button class="install-button" id="installButton">INSTALL APP</button>
 
-      <div class="settings-title">Timer Setup</div>
-
       <div class="saved-timers" id="savedTimersSection" style="display: none;">
-        <div class="saved-timers-title">Saved timers:</div>
+        <div class="setup-label">Saved timers</div>
         <div class="saved-timers-list" id="savedTimersList"></div>
       </div>
 
-      <div class="settings-description">
-        Enter session durations in minutes (alternating work and rest).<br>
-        Example: <em>50 10 50 10</em>.
-      </div>
-
+      <label class="setup-label" for="sessionsInput">Minutes of work and rest</label>
       <div class="sessions-field">
         <textarea class="sessions-input" id="sessionsInput" rows="1" placeholder="50 10 50 10">50 10 50 10</textarea>
         <div class="session-tiles" id="sessionsInputTiles"></div>

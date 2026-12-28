@@ -287,13 +287,6 @@ button:disabled:hover {
   display: block;
 }
 
-.setup-panel {
-  background: #f5f1e8;
-  border: 3px solid #5d4e37;
-  border-radius: 8px;
-  padding: 30px;
-}
-
 .setup-panel.hidden {
   display: none;
 }
@@ -306,18 +299,12 @@ button:disabled:hover {
   text-align: center;
 }
 
-.settings-description {
+.setup-label {
+  display: block;
   font-size: 1.1rem;
   color: #5d4e37;
-  margin-bottom: 20px;
-  text-align: center;
-  line-height: 1.6;
-}
-
-.settings-description em {
-  font-style: italic;
-  color: #3d2817;
   font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .sessions-field {
@@ -457,14 +444,7 @@ button:disabled:hover {
 }
 
 .saved-timers {
-  margin-bottom: 20px;
-}
-
-.saved-timers-title {
-  font-size: 1.1rem;
-  color: #3d2817;
-  font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 32px;
 }
 
 .saved-timers-list {
@@ -570,4 +550,40 @@ button:disabled:hover {
   background: #261c0d;
   transform: none;
   box-shadow: none;
+}
+
+/* Setup screen on phones: use the full width, and put the button at the bottom, where START is on
+   the timer screen. It is in the normal flow, so a long list of saved timers pushes it down. */
+@media (max-width: 600px) {
+  body:not(.screen-timer) {
+    align-items: stretch;
+    min-height: 100dvh;
+    padding: 40px 16px;
+  }
+
+  body:not(.screen-timer) .container,
+  body:not(.screen-timer) .setup-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body:not(.screen-timer) .setup-panel {
+    flex: 1;
+  }
+
+  body:not(.screen-timer) h1 {
+    font-size: 2.4rem;
+    margin-bottom: 32px;
+  }
+
+  .apply-settings-btn {
+    margin-top: auto;
+  }
+
+  /* Its usual corner is taken by the button */
+  .install-button {
+    position: static;
+    margin: 0 auto 32px;
+    padding: 10px 24px;
+  }
 }
