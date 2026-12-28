@@ -30,7 +30,7 @@ export function applyHouse() {
   saveHouse();
 }
 
-// ----- Compact mode: a window with a large number instead of the dial -----
+// ----- Compact mode: a low window with the number instead of the dial -----
 
 export function applyCompact() {
   document.body.classList.toggle('compact', compactCheckbox.checked);

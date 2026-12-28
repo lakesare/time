@@ -118,6 +118,8 @@ function showCurrentTime(seconds) {
 function updateCrown() {
   startStopBtn.setAttribute('aria-label', state.isRunning ? 'Pause' : 'Start');
   startStopBtn.classList.toggle('pressed', state.isRunning);
+  // For the animation of the current block
+  document.body.classList.toggle('running', state.isRunning);
   updateDial();
 }
 
@@ -129,6 +131,7 @@ export function updateBlockDisplay(index) {
   block.style.setProperty('--remaining', `${(remaining / block.dataset.duration) * 100}%`);
   showCurrentTime(remaining);
   updateDial();
+  state.blocks.forEach((other, i) => other.classList.toggle('active', i === index));
 }
 
 export function updateRestMode() {
@@ -237,7 +240,6 @@ function tick() {
     return;
   }
   if (finished.length > 0) {
-    blocks[index].classList.add('active');
     updateRestMode();
   }
   updateBlockDisplay(index);
@@ -261,7 +263,7 @@ export function goToSession(index, seconds) {
   });
 
   blocks.forEach((block, i) => {
-    block.classList.remove('active', 'completed');
+    block.classList.remove('completed');
     if (i < index) {
       markBlockCompleted(block);
     } else {
@@ -278,10 +280,7 @@ export function goToSession(index, seconds) {
     updateCrown();
   }
 
-  if (state.timerStarted) {
-    blocks[index].classList.add('active');
-    updateRestMode();
-  }
+  if (state.timerStarted) updateRestMode();
   if (state.isRunning) {
     state.runStartedAt = Date.now();
     state.runStartIndex = index;
@@ -301,7 +300,6 @@ export function startTimer(silent = false) {
   state.runStartRemaining = [...state.timeRemaining];
   updateCrown();
   document.body.classList.remove('timer-completed');
-  state.blocks[state.currentBlockIndex].classList.add('active');
   updateRestMode();
   requestWakeLock();
 
@@ -345,10 +343,7 @@ export function startNewTimer() {
   if (!generateTimerBlocks()) return false;
 
   showTimerScreen();
-  if (state.timeRemaining.length > 0) {
-    showCurrentTime(state.timeRemaining[0]);
-    updateDial();
-  }
+  updateBlockDisplay(0);
   return true;
 }
 
@@ -396,14 +391,11 @@ export function restoreTimerProgress() {
       }
     });
 
-    showCurrentTime(state.timeRemaining[state.currentBlockIndex]);
-
     state.timerStarted = progress.timerStarted || false;
     if (progress.isRunning) {
       startTimer(true);
     } else if (state.timerStarted) {
       updateCrown();
-      state.blocks[state.currentBlockIndex].classList.add('active');
       updateRestMode();
     } else {
       updateCrown();

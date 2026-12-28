@@ -23,7 +23,7 @@
     <symbol id="symbolRest" viewBox="-11.5 -11.5 23 23"><path d="M10.4-3.2L7.2-4.6C5.8-5.6 3.8-5 3-3.4C.6-7.4-4-9.8-9.4-9.6C-6.8-7.6-5.4-5-4.4-2.2C-3.9-.8-3.2.4-2.2 1.4L-10.4 6.2L-5.6 6.2L-7 9.4C-3.4 8.2-.6 6.4 1.6 4.4C5 3.6 7 1.2 7.3-2.2Z"/></symbol>
   </svg>
 
-  <!-- Velvet with gilt lines, and the dust behind everything -->
+  <!-- Behind everything: velvet, the frame of the setup screen, and the dust -->
   <div class="backdrop" aria-hidden="true">
     <div class="velvet"></div>
     <div class="gilt">
@@ -65,7 +65,7 @@
           </div>
         </fieldset>
 
-        <div class="checkbox-container compact-option">
+        <div class="checkbox-container">
           <input type="checkbox" id="compactCheckbox">
           <label for="compactCheckbox">Compact, no dial</label>
         </div>
@@ -118,9 +118,7 @@
         <span class="copy-link" id="copyLinkBtn">Copy link</span>
       </div>
 
-      <div class="plate-slot">
-        <button class="plate large" id="applySettingsBtn">Start new timer</button>
-      </div>
+      <button class="plate large" id="applySettingsBtn">Start new timer</button>
     </div>
 
     <div class="timer-section hidden" id="timerSection">
@@ -131,17 +129,12 @@
           <button class="crown" id="startStopBtn"></button>
           <button class="pusher" id="menuBtn" aria-label="Menu" title="Menu"></button>
           <div class="dial-case"></div>
-          <div class="dial-groove"></div>
-          <div class="dial-track"></div>
           <div class="dial-rim"></div>
           <div class="dial-face"></div>
           <canvas class="dust-face" id="dustFace"></canvas>
           <svg id="dialRing" viewBox="0 0 359 359" aria-hidden="true"></svg>
           <svg class="dial-needle" id="dialNeedle" viewBox="0 0 359 359" aria-hidden="true">
-            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" fill="#000" opacity=".5" transform="translate(2 3)"/>
-            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" class="needle-light" stroke="#2a1a08" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M179.5 7V64L173.5 57L177.1 50L177.1 32L172.5 27Z" class="needle-shade"/>
-            <circle cx="179.5" cy="57" r="2.2" fill="#2a1a08"/>
+            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z"/>
           </svg>
           <div class="dial-time" id="currentTime"></div>
           <div class="dial-label" id="dialLabel"></div>
