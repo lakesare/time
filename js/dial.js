@@ -66,10 +66,9 @@ export function buildDial() {
   }).join('');
 
   dialRing.innerHTML = `
-    ${circle(RING_RADIUS, 'fill="none" stroke="#e9d39a" stroke-width="26"')}
-    ${circle(RING_RADIUS, 'fill="none" stroke="#4a3415" stroke-width="24.5"')}
-    ${circle(RING_RADIUS, 'fill="none" stroke="#21150a" stroke-width="23"')}
-    ${circle(RING_RADIUS, 'fill="none" stroke="#7b5f32" stroke-width="22"')}
+    ${circle(RING_RADIUS, 'class="ring-edge" fill="none" stroke-width="26"')}
+    ${circle(RING_RADIUS, 'class="ring-shadow" fill="none" stroke-width="24.5"')}
+    ${circle(RING_RADIUS, 'class="ring-bottom" fill="none" stroke-width="22"')}
     <g transform="rotate(-90 ${CENTER} ${CENTER})">${enamel}</g>
     ${circle(RING_RADIUS + 9.5, 'fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2.5"')}
     ${circle(RING_RADIUS - 9.5, 'fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3"')}

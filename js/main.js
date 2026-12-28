@@ -3,14 +3,14 @@ import { state } from './state.js';
 import {
   applySettingsBtn, startStopBtn, resetBtn, menuBtn, displaySettingsBtn,
   stopTimerBtn, closeModalBtn, copyLinkBtn, menuOverlay, settingsModal,
-  showWorkNumbersCheckbox, largeTimeCheckbox, workColorPicker, colorPresets,
+  showWorkNumbersCheckbox, largeTimeCheckbox, houseOptions,
   sessionsInput, startWithRestCheckbox,
 } from './dom.js';
 import { saveTimerConfig, saveTimerProgress } from './storage.js';
 import { startNewTimer, startTimer, stopTimer, resetTimer, restoreTimerProgress } from './timer.js';
 import {
   openMenu, closeMenu, openSettingsModal, closeSettingsModal, applyDisplaySettings,
-  updateSelectedColorPreset, selectColorPreset, goToSetup,
+  goToSetup,
   saveToTimersList, renderSavedTimers, renderInputTiles, copyTimerLink, loadSettings,
 } from './ui.js';
 import { setupInstallPrompt, registerServiceWorker } from './pwa.js';
@@ -58,11 +58,7 @@ settingsModal.addEventListener('click', (e) => {
 // Apply display settings in real-time as inputs change
 showWorkNumbersCheckbox.addEventListener('change', applyDisplaySettings);
 largeTimeCheckbox.addEventListener('change', applyDisplaySettings);
-workColorPicker.addEventListener('input', applyDisplaySettings);
-workColorPicker.addEventListener('input', updateSelectedColorPreset);
-colorPresets.forEach(preset => {
-  preset.addEventListener('click', () => selectColorPreset(preset));
-});
+houseOptions.forEach(option => option.addEventListener('change', applyDisplaySettings));
 
 // ----- Setup screen -----
 
@@ -73,7 +69,6 @@ startWithRestCheckbox.addEventListener('change', renderInputTiles);
 // ----- Boot -----
 
 loadSettings();
-updateSelectedColorPreset();
 renderSavedTimers();
 
 // A "?50 10 50 10" or "?rest:10 50" query opens that timer directly

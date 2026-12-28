@@ -31,8 +31,7 @@ export const sessionsInputTiles = $('sessionsInputTiles');
 export const startWithRestCheckbox = $('startWithRestCheckbox');
 export const showWorkNumbersCheckbox = $('showWorkNumbersCheckbox');
 export const largeTimeCheckbox = $('largeTimeCheckbox');
-export const workColorPicker = $('workColorPicker');
-export const colorPresets = document.querySelectorAll('.color-preset');
+export const houseOptions = document.querySelectorAll('input[name="house"]');
 
 export const savedTimersSection = $('savedTimersSection');
 export const savedTimersList = $('savedTimersList');

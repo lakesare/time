@@ -2,18 +2,19 @@
 import { state } from './state.js';
 import {
   sessionsInput, startWithRestCheckbox,
-  showWorkNumbersCheckbox, largeTimeCheckbox, workColorPicker,
+  showWorkNumbersCheckbox, largeTimeCheckbox, houseOptions,
 } from './dom.js';
 
 // ----- Display settings -----
 
-// Presets of the previous design. They were picked for a light background, so they fall back to the new default.
-const RETIRED_WORK_COLORS = ['#839da3', '#8cac75', '#d09189'];
+export function getHouse() {
+  return Array.from(houseOptions).find(option => option.checked).value;
+}
 
 export function loadDisplaySettings() {
   const showWorkNumbers = localStorage.getItem('showWorkNumbers');
   const largeTime = localStorage.getItem('largeTime');
-  const workColor = localStorage.getItem('workColor');
+  const house = localStorage.getItem('house');
 
   if (showWorkNumbers !== null) {
     showWorkNumbersCheckbox.checked = showWorkNumbers === 'true';
@@ -21,15 +22,15 @@ export function loadDisplaySettings() {
   if (largeTime !== null) {
     largeTimeCheckbox.checked = largeTime === 'true';
   }
-  if (workColor !== null && !RETIRED_WORK_COLORS.includes(workColor)) {
-    workColorPicker.value = workColor;
-  }
+  houseOptions.forEach(option => {
+    if (option.value === house) option.checked = true;
+  });
 }
 
 export function saveDisplaySettings() {
   localStorage.setItem('showWorkNumbers', showWorkNumbersCheckbox.checked);
   localStorage.setItem('largeTime', largeTimeCheckbox.checked);
-  localStorage.setItem('workColor', workColorPicker.value);
+  localStorage.setItem('house', getHouse());
 }
 
 // ----- Last timer configuration -----

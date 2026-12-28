@@ -8,19 +8,27 @@ const FACE_WIDTH = 253;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// One glowing mote, drawn once and stamped for every particle
+// One glowing mote, drawn once per house and stamped for every particle
 const mote = document.createElement('canvas');
 mote.width = mote.height = 64;
-{
+
+// Redraws the mote in the colors of the current house
+export function colorDust() {
+  const styles = getComputedStyle(document.documentElement);
+  const color = (name) => styles.getPropertyValue(`--dust-${name}`).trim();
+
   const ctx = mote.getContext('2d');
   const glow = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  glow.addColorStop(0, '#fffbe6');
-  glow.addColorStop(0.13, '#ffe08a');
-  glow.addColorStop(0.3, '#f5b54599');
-  glow.addColorStop(0.6, '#e8982a2e');
-  glow.addColorStop(1, '#e8982a00');
+  glow.addColorStop(0, color('core'));
+  glow.addColorStop(0.13, color('light'));
+  glow.addColorStop(0.3, `${color('mid')}99`);
+  glow.addColorStop(0.6, `${color('deep')}2e`);
+  glow.addColorStop(1, `${color('deep')}00`);
+  ctx.clearRect(0, 0, 64, 64);
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 64, 64);
+
+  updateDust();
 }
 
 // `spread` under 1 pushes particles outwards, over 1 pulls them towards the inner radius

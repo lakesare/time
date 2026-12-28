@@ -181,11 +181,17 @@ export function updateRestMode() {
 
 // ----- Screens -----
 
+// The browser's own bars take the color of the screen
+export function updateThemeColor() {
+  const velvet = getComputedStyle(document.documentElement).getPropertyValue('--velvet-2').trim();
+  themeColor.content = document.body.classList.contains('screen-timer') ? velvet : '#f5f1e8';
+}
+
 function switchToTimerScreen() {
   setupPanel.classList.add('hidden');
   timerSection.classList.remove('hidden');
   document.body.classList.add('screen-timer');
-  themeColor.content = '#33211a';
+  updateThemeColor();
 }
 
 // Switches from the setup panel to a fresh, not yet started timer
@@ -201,8 +207,8 @@ export function showTimerScreen() {
 export function showSetupScreen() {
   setupPanel.classList.remove('hidden');
   timerSection.classList.add('hidden');
-  themeColor.content = '#f5f1e8';
   document.body.classList.remove('screen-timer');
+  updateThemeColor();
   document.body.classList.remove('rest-mode');
 }
 

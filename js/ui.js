@@ -1,15 +1,16 @@
-// Menu, display settings modal, color presets and the saved timers list
+// Menu, display settings modal and the saved timers list
 import { state } from './state.js';
 import {
   menuOverlay, settingsModal,
-  largeTimeCheckbox, showWorkNumbersCheckbox, workColorPicker, colorPresets,
+  largeTimeCheckbox, showWorkNumbersCheckbox,
   sessionsInput, sessionsInputTiles, startWithRestCheckbox, savedTimersSection, savedTimersList,
 } from './dom.js';
 import {
-  loadDisplaySettings, saveDisplaySettings, loadTimerConfig,
+  loadDisplaySettings, saveDisplaySettings, getHouse, loadTimerConfig,
   getSavedTimers, setSavedTimers, addCurrentTimerToSavedList, clearTimerProgress,
 } from './storage.js';
-import { parseDurations, regenerateBlocksWithSettings, showSetupScreen, stopTimer } from './timer.js';
+import { parseDurations, regenerateBlocksWithSettings, showSetupScreen, stopTimer, updateThemeColor } from './timer.js';
+import { colorDust } from './dust.js';
 
 // ----- Menu -----
 
@@ -33,16 +34,11 @@ export function closeSettingsModal() {
   settingsModal.classList.remove('visible');
 }
 
-// Whether light text is easier to read than dark text on a "#rrggbb" color
-function isDark(color) {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b < 140;
-}
-
 export function applyDisplaySettings() {
   document.body.classList.toggle('setting-large-time', largeTimeCheckbox.checked);
-  document.documentElement.style.setProperty('--work', workColorPicker.value);
-  document.documentElement.style.setProperty('--on-work', isDark(workColorPicker.value) ? '#f6e2c4' : '#331f08');
+  document.documentElement.dataset.house = getHouse();
+  colorDust();
+  updateThemeColor();
 
   // Regenerate blocks if a timer exists, to apply "show work numbers"
   if (state.blocks.length > 0) {
@@ -50,20 +46,6 @@ export function applyDisplaySettings() {
   }
 
   saveDisplaySettings();
-}
-
-export function updateSelectedColorPreset() {
-  const currentColor = workColorPicker.value.toLowerCase();
-  colorPresets.forEach(preset => {
-    const isCurrent = preset.getAttribute('data-color').toLowerCase() === currentColor;
-    preset.classList.toggle('selected', isCurrent);
-  });
-}
-
-export function selectColorPreset(preset) {
-  workColorPicker.value = preset.getAttribute('data-color');
-  applyDisplaySettings();
-  updateSelectedColorPreset();
 }
 
 // ----- Setup screen -----

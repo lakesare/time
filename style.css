@@ -1,7 +1,126 @@
-:root {
-  /* --work and --on-work, the text on top of it, are set from the display settings */
-  --rest: #dd9a2c;
+/* ----- House themes ----- */
+
+/* --metal-1 (dark) to --metal-9 (light) are the tones of the case, frames and engravings.
+   --dust-* also color the glow behind the dial, and are read by dust.js. */
+:root,
+[data-house="gryffindor"] {
+  --work: #8a1f24;
+  --on-work: #f8e3bd;
+  --rest: #e0a02f;
   --on-rest: #331f08;
+  --metal-1: #412e10;
+  --metal-2: #5e4313;
+  --metal-3: #705220;
+  --metal-4: #836128;
+  --metal-5: #947032;
+  --metal-6: #a67f35;
+  --metal-7: #c6a254;
+  --metal-8: #dfc075;
+  --metal-9: #f7e2ab;
+  --velvet-1: #5c1a1c;
+  --velvet-2: #34100f;
+  --velvet-3: #140605;
+  --face-1: #f6eeda;
+  --face-2: #efe4c9;
+  --face-3: #dccba4;
+  --night-face-1: #3a1411;
+  --night-face-2: #210a09;
+  --night-face-3: #100404;
+  --channel: #1c120b;
+  --dust-core: #fffbe6;
+  --dust-light: #ffe08a;
+  --dust-mid: #f5b545;
+  --dust-deep: #e8982a;
+}
+
+[data-house="slytherin"] {
+  --work: #1f6146;
+  --on-work: #e6efe9;
+  --rest: #c4cecb;
+  --on-rest: #14211b;
+  --metal-1: #3b3d3a;
+  --metal-2: #515450;
+  --metal-3: #616460;
+  --metal-4: #71746f;
+  --metal-5: #80847f;
+  --metal-6: #8f948e;
+  --metal-7: #b0b6b0;
+  --metal-8: #ccd2cc;
+  --metal-9: #edf2ee;
+  --velvet-1: #1c4635;
+  --velvet-2: #0e261d;
+  --velvet-3: #040d0a;
+  --face-1: #f4f4ee;
+  --face-2: #e6e8df;
+  --face-3: #cdd2c8;
+  --night-face-1: #12291f;
+  --night-face-2: #0a1a13;
+  --night-face-3: #040c08;
+  --channel: #0b1411;
+  --dust-core: #fbfff4;
+  --dust-light: #d6f7c4;
+  --dust-mid: #8fd9a0;
+  --dust-deep: #4fae7a;
+}
+
+[data-house="ravenclaw"] {
+  --work: #2a4864;
+  --on-work: #ece8dc;
+  --rest: #c08a58;
+  --on-rest: #2a1608;
+  --metal-1: #3d2313;
+  --metal-2: #5b361c;
+  --metal-3: #6e4429;
+  --metal-4: #825232;
+  --metal-5: #94613e;
+  --metal-6: #a86e43;
+  --metal-7: #ca905e;
+  --metal-8: #e4ad7c;
+  --metal-9: #fad1ab;
+  --velvet-1: #1f2e47;
+  --velvet-2: #111a2b;
+  --velvet-3: #05080f;
+  --face-1: #f6eeda;
+  --face-2: #efe4c9;
+  --face-3: #dccba4;
+  --night-face-1: #17233a;
+  --night-face-2: #0d1524;
+  --night-face-3: #05080f;
+  --channel: #0b0f18;
+  --dust-core: #fff6ea;
+  --dust-light: #ffd29a;
+  --dust-mid: #eb9f5a;
+  --dust-deep: #c9743a;
+}
+
+[data-house="hufflepuff"] {
+  --work: #e7b22d;
+  --on-work: #2a1c06;
+  --rest: #5b4d40;
+  --on-rest: #f7dc92;
+  --metal-1: #37270f;
+  --metal-2: #533c16;
+  --metal-3: #644b23;
+  --metal-4: #765a2c;
+  --metal-5: #876937;
+  --metal-6: #98773c;
+  --metal-7: #b89a5a;
+  --metal-8: #d1b77a;
+  --metal-9: #ead9aa;
+  --velvet-1: #4c3c22;
+  --velvet-2: #271e12;
+  --velvet-3: #0d0905;
+  --face-1: #f6eeda;
+  --face-2: #efe4c9;
+  --face-3: #dccba4;
+  --night-face-1: #2c1d0f;
+  --night-face-2: #1a1008;
+  --night-face-3: #0e0804;
+  --channel: #1c120b;
+  --dust-core: #fffbe0;
+  --dust-light: #ffe676;
+  --dust-mid: #f7c834;
+  --dust-deep: #e0a51a;
 }
 
 * {
@@ -242,22 +361,54 @@ button:disabled:hover {
   margin-top: 20px;
 }
 
-.color-preset {
-  width: 40px;
-  height: 40px;
+.house-picker {
+  border: none;
+  margin-bottom: 20px;
+}
+
+.house-picker legend {
+  font-size: 1.2rem;
+  color: #3d2817;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.house-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.house-option {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 60px;
+  padding: 0 12px 7px;
   border-radius: 5px;
-  border: 2px solid #5d4e37;
+  /* Its enamels and metal on its velvet */
+  background:
+    linear-gradient(90deg, var(--work) 58%, var(--metal-9) 58% 60%, var(--rest) 60%) 12px 10px / calc(100% - 24px) 13px no-repeat,
+    radial-gradient(120% 130% at 50% 20%, var(--velvet-1), var(--velvet-2));
+  color: var(--metal-9);
+  font: 19px/1 'IM Fell English SC', serif;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.color-preset:hover {
-  transform: scale(1.1);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+.house-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.color-preset.selected {
+.house-option:has(:checked) {
   outline: 3px solid #3d2817;
+  outline-offset: 2px;
+}
+
+.house-option:has(:focus-visible) {
+  outline: 3px dashed #3d2817;
   outline-offset: 2px;
 }
 
@@ -371,11 +522,10 @@ button:disabled:hover {
   box-shadow: none;
 }
 
-/* ----- Timer screen: a brass instrument on leather, after the alethiometer ----- */
+/* ----- Timer screen: a brass instrument on velvet, after the alethiometer ----- */
 
 body.screen-timer {
-  --brass: conic-gradient(from 15deg, #7d5f2e, #c6a664 7%, #9b793c 16%, #dcc284 26%, #8c6b34 37%, #b99754 49%, #7d5f2e 58%, #cfb06e 70%, #947238 82%, #bf9d5a 92%, #7d5f2e);
-  --gold: #d9bf85;
+  --brass: conic-gradient(from 15deg, var(--metal-4), var(--metal-7) 7%, var(--metal-6) 16%, var(--metal-8) 26%, var(--metal-5) 37%, var(--metal-7) 49%, var(--metal-4) 58%, var(--metal-8) 70%, var(--metal-5) 82%, var(--metal-7) 92%, var(--metal-4));
 
   align-items: stretch;
   min-height: 100dvh;
@@ -383,8 +533,8 @@ body.screen-timer {
   padding: 26px 8px 148px;
   /* The glow behind the dial is wider than a phone */
   overflow-x: hidden;
-  background: #33211a;
-  color: var(--gold);
+  background: var(--velvet-2);
+  color: var(--metal-8);
 }
 
 body.screen-timer h1 {
@@ -407,10 +557,10 @@ body.screen-timer .container {
   display: none;
 }
 
-/* Leather, gilt lines and the dust behind the instrument */
+/* Velvet, gilt lines and the dust behind the instrument */
 
 .backdrop,
-.leather,
+.velvet,
 .dust {
   position: fixed;
   inset: 0;
@@ -422,18 +572,25 @@ body.screen-timer .container {
   z-index: -1;
 }
 
-.leather {
-  background:
-    radial-gradient(ellipse at 50% 32%, #0000 35%, #000a),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.11' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='235' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23l)'/%3E%3C/svg%3E"),
-    #33211a;
-  background-blend-mode: normal, soft-light, normal;
+.velvet {
+  /* Lit from where the dial is */
+  background: radial-gradient(120% 75% at var(--dial-x, 50%) 31%, var(--velvet-1), var(--velvet-2) 48%, var(--velvet-3) 100%);
+}
+
+/* A fine nap */
+.velvet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .gilt {
   position: absolute;
   inset: 12px;
-  border: 1px solid #c6a05a;
+  border: 1px solid var(--metal-7);
   border-radius: 34px;
   opacity: 0.7;
 }
@@ -442,7 +599,7 @@ body.screen-timer .container {
   content: '';
   position: absolute;
   inset: 6px;
-  border: 1px solid #c6a05a;
+  border: 1px solid var(--metal-7);
   border-radius: 27px;
 }
 
@@ -453,7 +610,7 @@ body.screen-timer .container {
   width: 34px;
   height: 34px;
   fill: none;
-  stroke: #c6a05a;
+  stroke: var(--metal-7);
   stroke-width: 0.9;
 }
 
@@ -494,7 +651,7 @@ body.screen-timer .container {
 .dial-halo {
   inset: -28%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, #ffcf6b 60%, #eaa43c8c 72%, #d98a2040 86%, #d98a2000);
+  background: radial-gradient(closest-side, var(--dust-light) 60%, color-mix(in srgb, var(--dust-mid) 55%, transparent) 72%, color-mix(in srgb, var(--dust-deep) 25%, transparent) 86%, transparent);
   opacity: 0;
   transition: opacity 1.5s;
 }
@@ -514,31 +671,31 @@ body.rest-mode .dial-halo {
 .dial-case {
   inset: 0;
   background: repeating-radial-gradient(circle, #0000 0 1px, #2a1a0616 1px 2px), var(--brass);
-  box-shadow: 0 14px 26px #000b, 0 3px 5px #000a, inset 0 0 0 1px #f2dfae88, inset 0 0 0 2px #5a4119;
+  box-shadow: 0 14px 26px #000b, 0 3px 5px #000a, inset 0 0 0 1px color-mix(in srgb, var(--metal-9) 53%, transparent), inset 0 0 0 2px var(--metal-2);
 }
 
 .dial-groove {
   inset: 3.06%;
-  background: #6b4f25;
-  box-shadow: inset 0 2px 5px #000b, 0 0 0 1px #3c2a0f, 0 1px 0 1px #f2dfae66;
+  background: var(--metal-3);
+  box-shadow: inset 0 2px 5px #000b, 0 0 0 1px var(--metal-1), 0 1px 0 1px color-mix(in srgb, var(--metal-9) 40%, transparent);
 }
 
 .dial-track {
   inset: 3.34%;
-  background: repeating-radial-gradient(circle, #0000 0 1px, #1a0f0320 1px 2px), radial-gradient(#8e6e39, #a88649);
+  background: repeating-radial-gradient(circle, #0000 0 1px, #1a0f0320 1px 2px), radial-gradient(var(--metal-5), var(--metal-6));
 }
 
 .dial-rim {
   inset: 13.1%;
   background: repeating-radial-gradient(circle, #0000 0 1px, #2a1a0618 1px 2px), var(--brass);
-  box-shadow: 0 0 0 1px #3c2a0f;
+  box-shadow: 0 0 0 1px var(--metal-1);
   transform: rotate(140deg);
 }
 
 .dial-face {
   inset: 14.76%;
-  background: radial-gradient(#f6eeda, #efe4c9 70%, #dccba4);
-  box-shadow: inset 0 4px 9px #3b250c99, inset 0 0 0 1px #3c2a0f;
+  background: radial-gradient(var(--face-1), var(--face-2) 70%, var(--face-3));
+  box-shadow: inset 0 4px 9px #3b250c99, inset 0 0 0 1px var(--metal-1);
 }
 
 /* During rest the face goes dark. Gradients can't be animated, so the dark one fades in on top. */
@@ -547,7 +704,7 @@ body.rest-mode .dial-halo {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(#2c1d0f, #1a1008 75%, #0e0804);
+  background: radial-gradient(var(--night-face-1), var(--night-face-2) 75%, var(--night-face-3));
   box-shadow: inset 0 4px 10px #000c, inset 0 0 0 1px #0b0a08;
   opacity: 0;
   transition: opacity 1s;
@@ -570,24 +727,29 @@ body.rest-mode .dial-face::after {
   height: 100%;
 }
 
+/* The slot the enamel lies in, from its edge to its bare bottom */
+.ring-edge { stroke: var(--metal-9); }
+.ring-shadow { stroke: var(--metal-1); }
+.ring-bottom { stroke: var(--metal-4); }
+
 .dial-ticks {
   stroke: #2f1f0a;
 }
 
 .dial-ticks-light {
-  stroke: #f2dfae;
+  stroke: var(--metal-9);
   stroke-opacity: 0.5;
 }
 
 .dial-rosette {
   fill: none;
-  stroke: #7a5a2b70;
+  stroke: color-mix(in srgb, var(--metal-4) 44%, transparent);
   stroke-width: 0.6;
   transition: stroke 1s;
 }
 
 body.rest-mode .dial-rosette {
-  stroke: #c9ad7266;
+  stroke: color-mix(in srgb, var(--metal-7) 40%, transparent);
 }
 
 .dial-arc {
@@ -604,7 +766,7 @@ body.rest-mode .dial-rosette {
 }
 
 .dial-divider {
-  stroke: #dcc284;
+  stroke: var(--metal-8);
   stroke-width: 2.4;
 }
 
@@ -618,7 +780,15 @@ body.rest-mode .dial-rosette {
 
 /* Bare brass, with the symbol only engraved in it */
 .dial-symbol.used-up {
-  fill: #5a431d;
+  fill: var(--metal-2);
+}
+
+.needle-light {
+  fill: var(--metal-9);
+}
+
+.needle-shade {
+  fill: var(--metal-7);
 }
 
 .dial-needle {
@@ -657,17 +827,17 @@ body.timer-completed .dial-time {
   inset: 64.5% 0 auto;
   text-align: center;
   font: 6.7cqw/1 'IM Fell English SC', serif;
-  color: #6a4a22;
+  color: var(--metal-3);
   transition: color 1s;
 }
 
 body.rest-mode .dial-time {
-  color: #ffe7a8;
-  text-shadow: 0 0 16px #f0b040aa, 0 1px 2px #000;
+  color: color-mix(in srgb, var(--dust-light) 75%, var(--dust-core));
+  text-shadow: 0 0 16px color-mix(in srgb, var(--dust-mid) 67%, transparent), 0 1px 2px #000;
 }
 
 body.rest-mode .dial-label {
-  color: #e5c172;
+  color: var(--metal-8);
 }
 
 /* The winding crown opens the menu */
@@ -683,8 +853,8 @@ body.rest-mode .dial-label {
   border-radius: 5px 5px 3px 3px;
   background:
     linear-gradient(90deg, #0009, #0000 22%, #fff3 38%, #0000 58%, #0009),
-    repeating-linear-gradient(90deg, #5f4620 0 1px, #d2b371 1px 3px, #a07d3e 3px 5px);
-  box-shadow: inset 0 2px 0 #ecd59b88, inset 0 -2px 0 #0005, 0 3px 5px #0009;
+    repeating-linear-gradient(90deg, var(--metal-2) 0 1px, var(--metal-8) 1px 3px, var(--metal-6) 3px 5px);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--metal-9) 53%, transparent), inset 0 -2px 0 #0005, 0 3px 5px #0009;
   transition: transform 0.1s;
 }
 
@@ -699,8 +869,8 @@ body.rest-mode .dial-label {
 .crown:hover {
   background:
     linear-gradient(90deg, #0009, #0000 22%, #fff5 38%, #0000 58%, #0009),
-    repeating-linear-gradient(90deg, #5f4620 0 1px, #d2b371 1px 3px, #a07d3e 3px 5px);
-  box-shadow: inset 0 2px 0 #ecd59b88, inset 0 -2px 0 #0005, 0 3px 5px #0009;
+    repeating-linear-gradient(90deg, var(--metal-2) 0 1px, var(--metal-8) 1px 3px, var(--metal-6) 3px 5px);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--metal-9) 53%, transparent), inset 0 -2px 0 #0005, 0 3px 5px #0009;
   transform: none;
 }
 
@@ -714,7 +884,7 @@ body.rest-mode .dial-label {
   width: 28px;
   height: 16px;
   margin-left: -14px;
-  background: linear-gradient(90deg, #4d3817, #c9a964 40%, #8b6a33 65%, #3d2c12);
+  background: linear-gradient(90deg, var(--metal-2), var(--metal-7) 40%, var(--metal-5) 65%, var(--metal-1));
 }
 
 /* Enamel bars in brass frames */
@@ -729,8 +899,8 @@ body.rest-mode .dial-label {
 .timer-block {
   padding: 3px;
   border-radius: 4px;
-  background: linear-gradient(160deg, #d9bd7c, #8a6932 45%, #b8965a);
-  box-shadow: 0 3px 5px #0009, inset 0 1px 0 #f4e3b577;
+  background: linear-gradient(160deg, var(--metal-8), var(--metal-5) 45%, var(--metal-7));
+  box-shadow: 0 3px 5px #0009, inset 0 1px 0 color-mix(in srgb, var(--metal-9) 47%, transparent);
   transition: opacity 0.6s;
 }
 
@@ -752,7 +922,7 @@ body.rest-mode .dial-label {
   height: 100%;
   border-radius: 2px;
   overflow: hidden;
-  background: #1c120b;
+  background: var(--channel);
   box-shadow: inset 0 3px 5px #000;
 }
 
@@ -791,7 +961,7 @@ body.rest-mode .dial-label {
   bottom: 0;
   left: calc(var(--remaining, 100%) - 1px);
   width: 2px;
-  background: #cfb06e;
+  background: var(--metal-8);
   box-shadow: 2px 0 4px #000a;
   transition: left 0.5s ease;
 }
@@ -854,14 +1024,12 @@ body.rest-mode .dial-label {
   padding: 0 5px;
   border-radius: 7px;
   background: #0c0704;
-  box-shadow: inset 0 3px 7px #000, 0 1px 0 #ffe6ae33;
+  box-shadow: inset 0 3px 7px #000, 0 1px 0 color-mix(in srgb, var(--metal-9) 20%, transparent);
   pointer-events: auto;
 }
 
 #startStopBtn,
 #startStopBtn:hover {
-  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.5' fill='%239c7a3f' stroke='%234d3817'/%3E%3Cpath d='M2.6 1.9A5 5 0 0 1 9.4 1.9' fill='none' stroke='%23f4e3b5' stroke-opacity='.7'/%3E%3Cpath d='M2.4 3.6L9.6 8.4' stroke='%2333220c' stroke-width='1.6'/%3E%3C/svg%3E");
-
   position: relative;
   top: -5px;
   width: 100%;
@@ -870,18 +1038,21 @@ body.rest-mode .dial-label {
   border: none;
   border-radius: 4px;
   background:
-    var(--screw) 14px center / 12px no-repeat,
-    var(--screw) right 14px center / 12px no-repeat,
+    /* A screw on each side: the slot, then the head */
+    linear-gradient(35deg, #0000 42%, var(--metal-1) 42% 58%, #0000 58%) 16px center / 8px 8px no-repeat,
+    linear-gradient(35deg, #0000 42%, var(--metal-1) 42% 58%, #0000 58%) right 16px center / 8px 8px no-repeat,
+    radial-gradient(circle closest-side, var(--metal-6) 78%, var(--metal-2) 84% 96%, #0000) 14px center / 12px 12px no-repeat,
+    radial-gradient(circle closest-side, var(--metal-6) 78%, var(--metal-2) 84% 96%, #0000) right 14px center / 12px 12px no-repeat,
     repeating-linear-gradient(90deg, #fff1 0 1px, #0000 1px 3px, #0000000d 3px 4px),
-    linear-gradient(#dcc083, #c09d58);
+    linear-gradient(var(--metal-8), var(--metal-7));
   color: #1d1004;
   font: 36px/68px 'IM Fell English SC', serif;
   letter-spacing: 1px;
   -webkit-text-stroke: 0.7px #1d1004;
-  text-shadow: 0 1.5px 0 #f7e6b8;
+  text-shadow: 0 1.5px 0 var(--metal-9);
   opacity: 1;
   transform: none;
-  box-shadow: inset 0 1px 0 #f7e7bd, inset 1px 0 0 #e4cb8e88, inset 0 -1px 0 #6b4f22, 0 6px 0 #6b5025, 0 6px 0 1px #2c1e0b, 0 11px 10px #000c;
+  box-shadow: inset 0 1px 0 var(--metal-9), inset 1px 0 0 color-mix(in srgb, var(--metal-9) 53%, transparent), inset 0 -1px 0 var(--metal-3), 0 6px 0 var(--metal-3), 0 6px 0 1px #2c1e0b, 0 11px 10px #000c;
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
@@ -890,14 +1061,14 @@ body.rest-mode .dial-label {
   content: '';
   position: absolute;
   inset: 6px;
-  border: 1px solid #5f451c;
+  border: 1px solid var(--metal-2);
   border-radius: 2px;
-  box-shadow: 0 1px 0 #f0dba566, inset 0 1px 0 #f0dba566;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--metal-9) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--metal-9) 40%, transparent);
 }
 
 #startStopBtn.pressed {
   transform: translateY(5px);
-  box-shadow: inset 0 1px 0 #f7e7bd99, inset 0 -1px 0 #6b4f22, 0 1px 0 #6b5025, 0 2px 3px #000;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--metal-9) 60%, transparent), inset 0 -1px 0 var(--metal-3), 0 1px 0 var(--metal-3), 0 2px 3px #000;
 }
 
 #startStopBtn:active {
@@ -929,6 +1100,10 @@ body.rest-mode .dial-label {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 24px;
+  }
+
+  .velvet {
+    --dial-x: 27%;
   }
 
   .dial-space {

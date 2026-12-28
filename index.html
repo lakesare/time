@@ -51,15 +51,23 @@
           <label for="largeTimeCheckbox">Bigger font for time</label>
         </div>
 
-        <div class="checkbox-container" style="flex-direction: column; align-items: flex-start; gap: 8px;">
-          <label for="workColorPicker">Work rectangle color:</label>
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <div class="color-preset" data-color="#842f2b" style="background: #842f2b;" title="Garnet"></div>
-            <div class="color-preset" data-color="#2f5f49" style="background: #2f5f49;" title="Forest"></div>
-            <div class="color-preset" data-color="#2b4d7c" style="background: #2b4d7c;" title="Ink blue"></div>
-            <input type="color" id="workColorPicker" value="#842f2b">
+        <fieldset class="house-picker">
+          <legend>House</legend>
+          <div class="house-options">
+            <label class="house-option" data-house="gryffindor">
+              <input type="radio" name="house" value="gryffindor" checked>Gryffindor
+            </label>
+            <label class="house-option" data-house="slytherin">
+              <input type="radio" name="house" value="slytherin">Slytherin
+            </label>
+            <label class="house-option" data-house="ravenclaw">
+              <input type="radio" name="house" value="ravenclaw">Ravenclaw
+            </label>
+            <label class="house-option" data-house="hufflepuff">
+              <input type="radio" name="house" value="hufflepuff">Hufflepuff
+            </label>
           </div>
-        </div>
+        </fieldset>
 
         <button class="close-modal-btn" id="closeModalBtn">CLOSE</button>
       </div>
@@ -90,9 +98,9 @@
     </div>
 
     <div class="timer-section hidden" id="timerSection">
-      <!-- Leather with gilt lines, and the dust behind everything -->
+      <!-- Velvet with gilt lines, and the dust behind everything -->
       <div class="backdrop" aria-hidden="true">
-        <div class="leather"></div>
+        <div class="velvet"></div>
         <div class="gilt">
           <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
           <svg class="gilt-corner" viewBox="0 0 34 34"><path d="M12 12q12-3 16 8q-11 2-16-8M12 12q-3 12 8 16q2-11-8-16"/><circle cx="33" cy="20" r="1.6"/><circle cx="20" cy="33" r="1.6"/></svg>
@@ -116,8 +124,8 @@
           <svg id="dialRing" viewBox="0 0 359 359" aria-hidden="true"></svg>
           <svg class="dial-needle" id="dialNeedle" viewBox="0 0 359 359" aria-hidden="true">
             <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" fill="#000" opacity=".5" transform="translate(2 3)"/>
-            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" fill="#f6e3ae" stroke="#2a1a08" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M179.5 7V64L173.5 57L177.1 50L177.1 32L172.5 27Z" fill="#b48f4a"/>
+            <path d="M179.5 5L187 27L182.3 32L182.3 49L186.5 57L179.5 66L172.5 57L176.7 49L176.7 32L172 27Z" class="needle-light" stroke="#2a1a08" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M179.5 7V64L173.5 57L177.1 50L177.1 32L172.5 27Z" class="needle-shade"/>
             <circle cx="179.5" cy="57" r="2.2" fill="#2a1a08"/>
           </svg>
           <div class="dial-time" id="currentTime"></div>
