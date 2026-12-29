@@ -27,7 +27,6 @@ export const adjustSteps = document.querySelectorAll('.adjust-steps button');
 export const adjustConfirmBtn = $('adjustConfirmBtn');
 export const adjustCancelBtn = $('adjustCancelBtn');
 export const themeColor = document.querySelector('meta[name="theme-color"]');
-export const soundBlockedBtn = $('soundBlockedBtn');
 export const installButton = $('installButton');
 export const copyLinkBtn = $('copyLinkBtn');
 

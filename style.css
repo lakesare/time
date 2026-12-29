@@ -283,23 +283,6 @@ button {
   line-height: 70px;
 }
 
-/* It lies on top of other things */
-.sound-blocked-button {
-  position: fixed;
-  top: 16px;
-  left: 0;
-  right: 0;
-  z-index: 1500;
-  width: max-content;
-  margin: 0 auto;
-  min-width: 300px;
-  font-size: calc(20px * var(--title-size));
-}
-
-.sound-blocked-button[hidden] {
-  display: none;
-}
-
 /* ----- Setup screen ----- */
 
 .setup-panel.hidden {
@@ -1115,7 +1098,8 @@ body.timer-completed .dial-time {
   font-variant-numeric: tabular-nums;
 }
 
-/* The ring of compact mode, unrolled into a line: a track, the sessions on it, and the hand */
+/* The ring of compact mode, unrolled into a line: a track, the sessions on it, and the hand.
+   It runs out from right to left, like every block does, so the first session is on the right. */
 .dial-line {
   display: none;
 }
@@ -1166,8 +1150,9 @@ body.compact .dial-line {
 /* What is over is cut off */
 .dial-line-sessions {
   display: flex;
+  flex-direction: row-reverse;
   overflow: hidden;
-  clip-path: inset(0 0 0 var(--now));
+  clip-path: inset(0 var(--now) 0 0);
 }
 
 .dial-line-sessions .work {
@@ -1179,16 +1164,16 @@ body.compact .dial-line {
 }
 
 .dial-line-sessions :not(:first-child) {
-  border-left: 3px solid var(--ground);
+  border-right: 3px solid var(--ground);
 }
 
 /* The hand */
 .dial-line::after {
   content: '';
   position: absolute;
-  inset: -3px auto -3px var(--now);
+  inset: -3px var(--now) -3px auto;
   width: 2.4px;
-  margin-left: -1.2px;
+  margin-right: -1.2px;
   background: var(--line-bright);
 }
 
@@ -1223,7 +1208,7 @@ body.compact .pusher {
 
 /* Upright, the time takes a fixed height, and the blocks get the rest of the screen. With few blocks
    everything together stands in the middle. */
-@media not all and (orientation: landscape) and (max-height: 500px) {
+@media not all and (orientation: landscape) and (max-height: 500px) and (min-width: 540px) {
   body.compact.screen-timer {
     align-items: center;
     padding-top: 41px;
@@ -1261,53 +1246,379 @@ body.compact.timer-completed .dial-time {
   font-size: 17.5cqw;
 }
 
-/* ----- Phones held sideways: the panels are next to each other ----- */
-@media (orientation: landscape) and (max-height: 500px) {
-  body.screen-timer .container {
-    max-width: 800px;
+/* ----- Phones held sideways, for example on a charger. Nothing scrolls here.
+   An upright phone with an open keyboard can be wider than high too, hence the minimal width. ----- */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 540px) {
+  body.screen-timer,
+  body.compact.screen-timer {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
   }
 
+  /* The glow is larger than the screen, and iPhones scroll a page even when its overflow is hidden */
+  body.screen-timer .container {
+    height: 100dvh;
+    max-width: none;
+    overflow: hidden;
+  }
+
+  .timer-section {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* The circle on the left, and next to it the blocks, as high as the screen */
   .timer-section:not(.hidden) {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* The glow behind the dial would make the page scroll */
-    overflow-y: clip;
-    overflow-clip-margin: 22px;
-  }
-
-  .dial-space {
-    position: sticky;
-    top: 12px;
-    height: calc(100dvh - 24px);
-    min-height: 0;
-    margin: 0 4px 0 0;
-  }
-
-  .timer-blocks {
-    --reserved: 34px;
-  }
-
-  /* Don't cut off the buttons */
-  body.compact .timer-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 12px 20px;
     overflow: visible;
   }
 
-  body.compact .dial-halo {
-    inset: 0;
+  .dial-space {
+    min-height: 0;
+    margin: 0;
+    padding: 44px 0 2px;
   }
 
-  body.compact .dial-space {
-    top: 63px;
-    height: calc(100dvh - 75px);
+  .timer-blocks {
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+    --reserved: 24px;
+    --lowest: 0px;
+    --highest: 78px;
+  }
+
+  /* Too many for one column */
+  .timer-blocks.many {
+    display: block;
+    align-self: center;
+    columns: 2;
+    column-gap: 8px;
+    --block: min(var(--highest), (100dvh - var(--reserved) - (var(--work-count) + var(--rest-count) + 1) / 2 * 3px) / ((var(--work-count) + 1) / 2 + 0.607 * (var(--rest-count) + 1) / 2));
+  }
+
+  .timer-blocks.many .timer-block {
+    break-inside: avoid;
+    margin-bottom: 3px;
+  }
+
+  .timer-blocks.many .block-content {
+    padding: 0 12px 0 28px;
+  }
+
+  .timer-blocks.many .timer-block.active :is(.block-channel, .block-fill)::before {
+    left: 14px;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+  }
+
+  /* Compact: all sessions in one strip, and under it the time, as large as possible. The strip runs out
+     from right to left, like the line it replaces. */
+  body.compact .timer-section:not(.hidden) {
+    display: flex;
+    gap: 0;
+    padding-top: 46px;
+    --strip: 46px;
   }
 
   body.compact .timer-blocks {
-    --reserved: 85px;
+    order: -1;
+    flex: none;
+    flex-direction: row-reverse;
+    height: var(--strip);
+    /* For the size of the text */
+    --block: 43px;
+  }
+
+  body.compact .timer-block:is(.work, .rest) {
+    /* To scale, but the short ones are wide enough for their time */
+    flex: var(--seconds) 1 0;
+    min-width: min(54px, 90% / (var(--work-count) + var(--rest-count)));
+    height: 100%;
+    container-type: inline-size;
+  }
+
+  /* What is over looks like the track of the circle */
+  body.compact .timer-block.completed {
+    opacity: 1;
+  }
+
+  body.compact .timer-block.completed .block-channel {
+    background: var(--faint);
+  }
+
+  body.compact .timer-block.completed .block-content {
+    opacity: 0.42;
+  }
+
+  @container (max-width: 165px) {
+    .block-content {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .block-label,
+    .timer-block.active .block-channel::before,
+    .timer-block.active .block-fill::before {
+      display: none;
+    }
+  }
+
+  @container (max-width: 44px) {
+    .block-time {
+      display: none;
+    }
+  }
+
+  body.compact .dial-space {
+    flex: 1;
+    padding: 0;
+  }
+
+  body.compact .dial {
+    --dot: 0.95px;
+  }
+
+  body.compact .dial-line {
+    display: none;
+  }
+
+  body.compact .crown {
+    bottom: calc(100% + var(--strip) + 11 * var(--dot));
+  }
+
+  body.compact .pusher {
+    bottom: calc(100% + var(--strip));
+    right: calc(-11 * var(--dot));
+  }
+
+  body.compact .dial-halo {
+    inset: -12% 0;
+  }
+
+  body.compact .dial-time {
+    inset: 10px 0 36px;
+    font-size: min(43vw, 128dvh - 192px);
+  }
+
+  body.compact .dial-time.long {
+    font-size: min(36vw, 128dvh - 192px);
+  }
+
+  body.compact.timer-completed .dial-time {
+    inset: 0;
+    font-size: min(17vw, 50dvh);
+  }
+
+  body.compact .dial-label {
+    inset: auto 0 8px;
+    font-size: calc(27px * var(--title-size));
+  }
+
+  /* Setup: the saved timers on the left, a new one on the right */
+  body:not(.screen-timer) {
+    padding: 14px 28px;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+    font-size: calc(36px * var(--title-size));
+  }
+
+  .setup-panel:not(.hidden) {
+    position: relative;
+  }
+
+  .container:has(.saved-timers:not([style*="none"])) {
+    max-width: 860px;
+  }
+
+  .setup-panel:has(.saved-timers:not([style*="none"])):not(.hidden) {
+    display: grid;
+    grid-template: auto auto auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 44px;
+    align-content: start;
+  }
+
+  .saved-timers {
+    grid-area: 1 / 1 / 5 / 2;
+    margin: 0;
+  }
+
+  /* Only whole rows. The newest are first. */
+  .saved-timers-list {
+    overflow: hidden;
+    max-height: calc(100dvh - 130px);
+    max-height: calc(round(down, 100dvh - 122px, 52px) - 8px);
+  }
+
+  .setup-panel > :not(.saved-timers) {
+    grid-column: 2;
+  }
+
+  .setup-label {
+    margin-bottom: 11px;
+  }
+
+  .sessions-field {
+    margin-bottom: 16px;
+  }
+
+  .sessions-input {
+    max-height: 76px;
+  }
+
+  .plate.large {
+    max-width: none;
+    height: 60px;
+    margin-top: 24px;
+    line-height: 60px;
+  }
+
+  .install-button {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    margin: 0;
+    height: 38px;
+    padding: 0 16px;
+    font-size: calc(19px * var(--title-size));
+    line-height: 38px;
+  }
+
+  /* Menu: the themes on the left, the rest on the right */
+  .menu-overlay {
+    padding: 10px 16px;
+  }
+
+  .dialog {
+    max-width: 720px;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 30px;
+    padding: 24px 28px 24px;
+  }
+
+  .stop-button {
+    grid-column: 1 / -1;
+  }
+
+  .picker {
+    margin: 0;
+  }
+
+  .picker:nth-of-type(1) {
+    grid-row: 2 / 4;
+  }
+
+  /* The time of a session: the number on the left, and what changes it on the right */
+  .adjust-title {
+    grid-column: 1 / -1;
+  }
+
+  .adjust-time {
+    grid-row: 2 / 4;
+    align-self: center;
+  }
+
+  .adjust-steps {
+    margin: 0;
+  }
+
+  #adjustConfirmBtn {
+    order: 1;
+  }
+}
+
+/* ----- The lowest of these screens: small phones, or a browser with its address bar ----- */
+@media (orientation: landscape) and (max-height: 350px) and (min-width: 540px) {
+  body:not(.screen-timer) {
+    padding: 8px 20px;
+  }
+
+  .checkbox-container {
+    gap: 9px;
+    white-space: nowrap;
+  }
+
+  .copy-link {
+    font-size: 17px;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+  }
+
+  .setup-panel:has(.saved-timers:not([style*="none"])):not(.hidden) {
+    column-gap: 26px;
+  }
+
+  .setup-label {
+    margin-bottom: 7px;
+    font-size: calc(19px * var(--title-size));
+  }
+
+  .checkbox-container label {
+    font-size: calc(17px * var(--title-size));
+  }
+
+  .sessions-field {
+    margin-bottom: 11px;
+  }
+
+  .saved-timers-list {
+    max-height: calc(100dvh - 96px);
+    max-height: calc(round(down, 100dvh - 88px, 52px) - 8px);
+  }
+
+  .plate.large {
+    height: 50px;
+    margin-top: 14px;
+    line-height: 50px;
+  }
+
+  .menu-overlay {
+    padding: 6px 12px;
+  }
+
+  .dialog {
+    gap: 10px 26px;
+    padding: 20px 24px 18px;
+  }
+
+  .theme-option,
+  .choice {
+    height: 38px;
+    line-height: 38px;
+  }
+
+  .theme-options {
+    gap: 7px 10px;
+  }
+
+  .theme-option {
+    padding-left: 11px;
+    background-position: calc(100% - 21px) 50%, calc(100% - 9px) 50%, 0 0;
+    background-size: 10px 10px, 10px 10px, auto;
+  }
+
+  .picker legend {
+    margin-bottom: 9px;
+    font-size: calc(24px * var(--title-size));
+  }
+
+  .adjust-time {
+    font-size: 78px;
   }
 }
 
 /* ----- Larger screens: the frame doesn't go to the edges ----- */
-@media (min-width: 601px) and (min-height: 501px) {
+@media (min-width: 540px) and (min-height: 501px) {
   body.screen-timer {
     padding: 28px;
   }
@@ -1326,7 +1637,7 @@ body.compact.timer-completed .dial-time {
 }
 
 /* ----- Phones: use the full height ----- */
-@media (max-width: 600px) {
+@media (max-width: 539px) {
   body:not(.screen-timer) {
     align-items: stretch;
     padding: 48px 20px 50px;

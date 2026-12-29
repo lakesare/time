@@ -87,7 +87,10 @@ function paintAll() {
     return;
   }
 
-  const scale = rect.width / DIAL_WIDTH;
+  // How far the dust stays away from the middle, and how large it is. They only differ in compact mode
+  // on a phone that is held sideways, where the time is as wide as the screen.
+  const reach = rect.width / DIAL_WIDTH;
+  const scale = Math.min(rect.width, innerHeight) / DIAL_WIDTH;
   const x = rect.left + rect.width / 2;
   const y = rect.top + rect.height / 2;
   const outer = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -96,9 +99,9 @@ function paintAll() {
 
   // It keeps away from the middle, where the time is
   paint(dustBack, behind.slice(0, Math.round(behind.length * share)),
-    { x, y, inner: 172 * scale, outer, scale }, time, strength);
+    { x, y, inner: 172 * reach, outer, scale }, time, strength);
   paint(dustFront, inFront.slice(0, Math.round(inFront.length * share)),
-    { x, y, inner: 60 * scale, outer, scale }, time * 1.3, strength * 0.9);
+    { x, y, inner: 60 * reach, outer, scale }, time * 1.3, strength * 0.9);
 }
 
 function frame(now) {

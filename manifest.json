@@ -5,6 +5,7 @@
   "id": "/time/",
   "start_url": "/time/",
   "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#1f1d1a",
   "theme_color": "#1f1d1a",
   "icons": [

@@ -1,8 +1,6 @@
 // The chime. It is decoded into memory once at boot and played through Web Audio, so ringing
 // it never touches the network. Chimes at the end of blocks are scheduled ahead of time on the
 // audio clock, so they ring on time even while the browser throttles timers in a hidden tab.
-import { state } from './state.js';
-import { soundBlockedBtn } from './dom.js';
 import { CHIME_MP3_BASE64 } from './chimeData.js';
 
 const ctx = new AudioContext();
@@ -105,13 +103,7 @@ function unlock() {
   document.addEventListener(type, unlock, true);
 });
 
-// A timer running while audio is locked would stay silent, so say so instead of failing quietly
-export function updateSoundBlockedWarning() {
-  soundBlockedBtn.hidden = !(state.isRunning && ctx.state !== 'running');
-}
-
 ctx.addEventListener('statechange', () => {
-  updateSoundBlockedWarning();
   if (ctx.state === 'running') {
     scheduleChimes(wantedChimes);
   } else {

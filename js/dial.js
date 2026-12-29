@@ -25,6 +25,8 @@ function circle(radius, attributes) {
 export function buildDial() {
   const durations = Array.from(state.blocks).map(block => Number(block.dataset.duration));
   const total = durations.reduce((sum, d) => sum + d, 0);
+  // Sideways, compact mode shows the blocks themselves to scale
+  state.blocks.forEach((block, i) => block.style.setProperty('--seconds', durations[i]));
 
   let start = 0;
   arcs = durations.map((duration, i) => {

@@ -8,7 +8,7 @@ import { clearTimerProgress, loadTimerProgress } from './storage.js';
 import { buildDial, updateDial } from './dial.js';
 import { updateDust } from './dust.js';
 import { requestWakeLock, releaseWakeLock } from './pwa.js';
-import { playChime, scheduleChimes, cancelChimes, chimesDue, updateSoundBlockedWarning } from './sound.js';
+import { playChime, scheduleChimes, cancelChimes, chimesDue } from './sound.js';
 
 export function formatTime(seconds) {
   const mins = Math.floor(seconds / 60);
@@ -60,6 +60,8 @@ export function generateTimerBlocks() {
   // For the height of the blocks, see style.css
   timerBlocks.style.setProperty('--work-count', timerBlocks.querySelectorAll('.work').length);
   timerBlocks.style.setProperty('--rest-count', timerBlocks.querySelectorAll('.rest').length);
+  // They get a second column on a phone that is held sideways
+  timerBlocks.classList.toggle('many', state.blocks.length > 14);
   buildDial();
   return true;
 }
@@ -202,7 +204,6 @@ function completeTimer() {
     state.interval = null;
   }
   cancelChimes();
-  updateSoundBlockedWarning();
   updateCrown();
   startStopBtn.disabled = true;
   currentTime.textContent = 'Completed!';
@@ -303,7 +304,6 @@ export function startTimer(silent = false) {
   // Play sound when starting or resuming (unless silent, e.g. on restore)
   if (!silent) playChime();
   scheduleUpcomingChimes();
-  updateSoundBlockedWarning();
 
   state.interval = setInterval(tick, 250);
 }
@@ -321,7 +321,6 @@ export function stopTimer() {
     state.interval = null;
   }
   cancelChimes();
-  updateSoundBlockedWarning();
   releaseWakeLock();
 }
 
